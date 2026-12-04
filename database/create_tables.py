@@ -206,7 +206,67 @@ def create_tables():
             """)
 
             # ==========================================
-            # 7. PRODUCT_VIDEOS
+            # 7. PRODUCT_COLORS
+            # ==========================================
+
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS product_colors (
+                    color_id BIGSERIAL PRIMARY KEY,
+                    product_id BIGINT NOT NULL,
+                    color VARCHAR(100) NOT NULL,
+                    color_role VARCHAR(20) NOT NULL,
+
+                    FOREIGN KEY (product_id)
+                        REFERENCES products(product_id)
+                        ON DELETE CASCADE,
+
+                    CONSTRAINT chk_product_color_role
+                        CHECK (color_role IN ('Primary', 'Secondary')),
+
+                    CONSTRAINT uq_product_color
+                        UNIQUE (product_id, color, color_role)
+                );
+            """)
+
+            # ==========================================
+            # 8. PRODUCT_SIZES
+            # ==========================================
+
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS product_sizes (
+                    size_id BIGSERIAL PRIMARY KEY,
+                    product_id BIGINT NOT NULL,
+                    size VARCHAR(50) NOT NULL,
+
+                    FOREIGN KEY (product_id)
+                        REFERENCES products(product_id)
+                        ON DELETE CASCADE,
+
+                    CONSTRAINT uq_product_size
+                        UNIQUE (product_id, size)
+                );
+            """)
+
+            # ==========================================
+            # 9. PRODUCT_ATTRIBUTES
+            # Gender, Style, Material
+            # ==========================================
+
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS product_attributes (
+                    product_id BIGINT PRIMARY KEY,
+                    gender VARCHAR(50),
+                    style VARCHAR(100),
+                    material TEXT,
+
+                    FOREIGN KEY (product_id)
+                        REFERENCES products(product_id)
+                        ON DELETE CASCADE
+                );
+            """)
+
+            # ==========================================
+            # 10. PRODUCT_VIDEOS
             # ==========================================
 
             cur.execute("""
@@ -306,6 +366,24 @@ def create_tables():
                 CREATE INDEX IF NOT EXISTS
                     idx_product_features_product
                 ON product_features(product_id);
+            """)
+
+            cur.execute("""
+                CREATE INDEX IF NOT EXISTS
+                    idx_product_colors_product
+                ON product_colors(product_id);
+            """)
+
+            cur.execute("""
+                CREATE INDEX IF NOT EXISTS
+                    idx_product_sizes_product
+                ON product_sizes(product_id);
+            """)
+
+            cur.execute("""
+                CREATE INDEX IF NOT EXISTS
+                    idx_product_attributes_gender
+                ON product_attributes(gender);
             """)
 
             cur.execute("""
