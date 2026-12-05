@@ -1,19 +1,30 @@
-# Python virtual environments
-.venv/
-venv/
-**/.venv/
-**/venv/
-chatbot/tests/evaluation_report*.json
-
-# Python cache files
-__pycache__/
-*.py[cod]
 
 # Environment variables
 .env
-.env.*
 
-# IDE and OS files
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dataset files
+data/raw/
+data/processed/
+
+# IDE settings
 .vscode/
+.idea/
+
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
