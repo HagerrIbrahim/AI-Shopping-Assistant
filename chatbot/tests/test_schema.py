@@ -26,13 +26,31 @@ class ShoppingRequestTests(unittest.TestCase):
         self.assertEqual(request.language, "en")
         self.assertEqual(request.budget.max, 1500)
 
+    def test_valid_multilingual_languages(self):
+        for lang in ("en", "ar", "mixed"):
+            with self.subTest(language=lang):
+                request = ShoppingRequest(
+                    category="Handbags",
+                    search_query="bag",
+                    language=lang,
+                )
+                self.assertEqual(request.language, lang)
+
+    def test_vague_request_allows_null_category(self):
+        request = ShoppingRequest(
+            category=None,
+            search_query="something nice for summer",
+            filters={"occasion": "everyday"},
+            language="en",
+        )
+        self.assertIsNone(request.category)
+
     def test_language_defaults_to_english(self):
         request = ShoppingRequest(category="bag", search_query="everyday bag")
-
         self.assertEqual(request.language, "en")
 
     def test_invalid_language_is_rejected(self):
-        for language in ("ar", "mixed"):
+        for language in ("fr", "es", "de"):
             with self.subTest(language=language):
                 with self.assertRaises(ValidationError):
                     ShoppingRequest(
@@ -81,13 +99,13 @@ class ShoppingServiceTests(unittest.TestCase):
         return response
 
     @patch("chatbot_service.requests.post")
-    def test_service_forces_language_to_english(self, post):
+    def test_service_detects_english_language(self, post):
         post.return_value = self.make_response(
             json.dumps(
                 {
-                    "category": "handbag",
+                    "category": "Handbags",
                     "search_query": "black handbag",
-                    "language": "ar",
+                    "language": "en",
                 }
             )
         )
@@ -100,13 +118,33 @@ class ShoppingServiceTests(unittest.TestCase):
         self.assertEqual(post.call_args.kwargs["json"]["model"], MODEL_NAME)
 
     @patch("chatbot_service.requests.post")
+    def test_service_accepts_arabic_request(self, post):
+        post.return_value = self.make_response(
+            json.dumps(
+                {
+                    "category": "Handbags",
+                    "search_query": "black handbag",
+                    "filters": {"color": "Black"},
+                    "budget": {"max": 1000, "currency": "EGP"},
+                    "language": "ar",
+                }
+            )
+        )
+
+        result = understand_request("عايزة شنطة سوداء بأقل من 1000")
+
+        self.assertEqual(result.language, "ar")
+        self.assertEqual(result.filters.color, "Black")
+        self.assertEqual(result.budget.max, 1000)
+
+    @patch("chatbot_service.requests.post")
     def test_explicit_occasion_is_filled_when_model_returns_null(self, post):
         post.return_value = self.make_response(
             json.dumps(
                 {
-                    "category": "handbag",
+                    "category": "Handbags",
                     "search_query": "black handbag",
-                    "filters": {"color": "black", "occasion": None},
+                    "filters": {"color": "Black", "occasion": None},
                     "budget": {"max": 1500, "currency": "EGP"},
                 }
             )
@@ -116,7 +154,7 @@ class ShoppingServiceTests(unittest.TestCase):
             "I need a black handbag for university, under 1500 EGP"
         )
 
-        self.assertEqual(result.filters.color, "black")
+        self.assertEqual(result.filters.color, "Black")
         self.assertEqual(result.filters.occasion, "university")
         self.assertEqual(result.budget.max, 1500)
 
@@ -124,13 +162,6 @@ class ShoppingServiceTests(unittest.TestCase):
     def test_empty_message_is_rejected_without_request(self, post):
         with self.assertRaisesRegex(ValueError, "cannot be empty"):
             understand_request("  \n")
-
-        post.assert_not_called()
-
-    @patch("chatbot_service.requests.post")
-    def test_non_english_script_is_rejected_without_request(self, post):
-        with self.assertRaisesRegex(ValueError, "in English"):
-            understand_request("أريد حقيبة سوداء")
 
         post.assert_not_called()
 
@@ -146,7 +177,7 @@ class ShoppingServiceTests(unittest.TestCase):
         post.return_value = self.make_response(
             json.dumps(
                 {
-                    "category": "handbag",
+                    "category": "Handbags",
                     "search_query": "black handbag",
                     "filters": {"unexpected": "value"},
                 }

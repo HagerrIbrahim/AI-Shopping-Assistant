@@ -40,18 +40,40 @@ class Budget(BaseModel):
         return self
 
 
+class CategoryRecommendation(BaseModel):
+    """A recommended product category for an occasion with practical reasoning."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    category: str
+    reason: str
+    keywords: list[str] = Field(default_factory=list)
+
+
 class ShoppingRequest(BaseModel):
     """Structured representation of a customer's shopping request."""
 
-    model_config = ConfigDict(extra="forbid")  # forbid : It tells Pydantic to reject fields that are not defined in this model
+    model_config = ConfigDict(extra="forbid")
 
-    category: str = Field(min_length=1)
-    search_query: str = Field(min_length=1)
-    filters: ProductFilters = Field(default_factory=ProductFilters) #this is the optional attribute
-    """default_factory tells Pydantic: if the caller doesn't provide filters, 
-    create a new, empty ProductFilters object automatically."""
+    # Request classification
+    request_type: Literal["specific_product", "occasion_based"] = "specific_product"
+
+    # Specific product fields (backward-compatible)
+    category: str | None = None
+    search_query: str | None = None
+
+    # Occasion-based fields
+    occasion: str | None = None
+    categories: list[CategoryRecommendation] = Field(default_factory=list)
+    already_owned_items: list[str] = Field(default_factory=list)
+
+    # Ambiguity handling
+    clarifying_question: str | None = None
+
+    # Shared constraints
+    filters: ProductFilters = Field(default_factory=ProductFilters)
     budget: Budget = Field(default_factory=Budget)
-    language: Literal["en"] = "en"
+    language: Literal["en", "ar", "mixed"] = "en"
 
 
 """

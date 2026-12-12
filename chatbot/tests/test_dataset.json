@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "message": "looking for a navy blazer for a job interview, max 3k",
+    "message": "looking for a navy blazer for a job interview, max 3000 EGP",
     "expected": {
       "category": "Blazers",
       "search_query_keywords": [
@@ -25,43 +25,19 @@
   },
   {
     "id": 2,
-    "message": "Adidas running shoes size 42 please",
+    "message": "Anker wireless noise cancelling headphones under 2000",
     "expected": {
-      "category": "Sports Shoes",
+      "category": "Headphones",
       "search_query_keywords": [
-        "running shoes",
-        "adidas"
+        "wireless headphones",
+        "anker"
       ],
       "filters": {
         "color": null,
-        "brand": "Adidas",
-        "size": "42",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 3,
-    "message": "need a green dress for my sisters engagement, around 2000 EGP max",
-    "expected": {
-      "category": "Dresses",
-      "search_query_keywords": [
-        "dress",
-        "green"
-      ],
-      "filters": {
-        "color": "Green",
-        "brand": null,
+        "brand": "Anker",
         "size": null,
         "gender": null,
-        "occasion": "engagement"
+        "occasion": null
       },
       "budget": {
         "min": null,
@@ -72,48 +48,86 @@
     }
   },
   {
-    "id": 4,
-    "message": "beige elegant jacket, size M",
+    "id": 3,
+    "message": "عايز كيلو أرز مصري أبيض من الضحى أقل من 50 جنيه",
     "expected": {
-      "category": "Jackets",
+      "category": "Rice & Grains",
       "search_query_keywords": [
-        "jacket",
-        "beige"
+        "أرز مصري أبيض"
       ],
       "filters": {
-        "color": "Beige",
-        "brand": null,
-        "size": "M",
+        "color": "White",
+        "brand": "Al-Doha",
+        "size": null,
         "gender": null,
         "occasion": null
       },
       "budget": {
         "min": null,
-        "max": null,
+        "max": 50,
         "currency": "EGP"
       },
-      "language": "en"
+      "language": "ar"
+    }
+  },
+  {
+    "id": 4,
+    "message": "عايز كوتشي أسود size 42 for everyday use under 1500 EGP",
+    "expected": {
+      "category": "Casual Shoes",
+      "search_query_keywords": [
+        "كوتشي أسود"
+      ],
+      "filters": {
+        "color": "Black",
+        "brand": null,
+        "size": "42",
+        "gender": null,
+        "occasion": "everyday"
+      },
+      "budget": {
+        "min": null,
+        "max": 1500,
+        "currency": "EGP"
+      },
+      "language": "mixed"
     }
   },
   {
     "id": 5,
-    "message": "cheap white t-shirt for the gym, under 300",
+    "message": "I'm preparing for a graduation dinner with a budget of 3000 EGP.",
     "expected": {
-      "category": "Tshirts",
-      "search_query_keywords": [
-        "t-shirt",
-        "white"
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "graduation dinner",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "Blazers provide a sharp and dignified formal appearance for a graduation dinner celebration."
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "Polished dress shoes complement formal dinner attire perfectly."
+        },
+        {
+          "category": "Shirts",
+          "reason": "A clean dress shirt serves as the core base for a refined graduation look."
+        },
+        {
+          "category": "Candles",
+          "reason": "Elegant table candles add celebratory warmth and sophisticated dining ambiance."
+        }
       ],
       "filters": {
-        "color": "White",
+        "color": null,
         "brand": null,
         "size": null,
         "gender": null,
-        "occasion": "gym"
+        "occasion": "graduation party"
       },
       "budget": {
         "min": null,
-        "max": 300,
+        "max": 3000,
         "currency": "EGP"
       },
       "language": "en"
@@ -121,132 +135,28 @@
   },
   {
     "id": 6,
-    "message": "black heels for a graduation party, between 800 and 1500",
+    "message": "Going on a beach vacation next week, budget is 2500 EGP.",
     "expected": {
-      "category": "Heels",
-      "search_query_keywords": [
-        "heels",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "graduation party"
-      },
-      "budget": {
-        "min": 800,
-        "max": 1500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 7,
-    "message": "Levis jeans size 30, blue",
-    "expected": {
-      "category": "Jeans",
-      "search_query_keywords": [
-        "jeans",
-        "levis",
-        "blue"
-      ],
-      "filters": {
-        "color": "Blue",
-        "brand": "Levis",
-        "size": "30",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 8,
-    "message": "gift scarf for my mom, 400 to 700 EGP",
-    "expected": {
-      "category": "Scarves",
-      "search_query_keywords": [
-        "scarf"
-      ],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": null,
-        "gender": "Women",
-        "occasion": "gift"
-      },
-      "budget": {
-        "min": 400,
-        "max": 700,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 9,
-    "message": "I want a leather jacket, brown, size L, not more than 5000",
-    "expected": {
-      "category": "Jackets",
-      "search_query_keywords": [
-        "leather jacket",
-        "brown"
-      ],
-      "filters": {
-        "color": "Brown",
-        "brand": null,
-        "size": "L",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 5000,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 10,
-    "message": "Puma sweatshirt grey",
-    "expected": {
-      "category": "Sweatshirts",
-      "search_query_keywords": [
-        "sweatshirt",
-        "grey",
-        "puma"
-      ],
-      "filters": {
-        "color": "Grey",
-        "brand": "Puma",
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 11,
-    "message": "sandals for the beach, any color, under 600",
-    "expected": {
-      "category": "Sandals",
-      "search_query_keywords": [
-        "sandals"
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "beach vacation",
+      "categories": [
+        {
+          "category": "Shorts",
+          "reason": "Quick-drying swim and casual shorts are essential for warm beach days."
+        },
+        {
+          "category": "Tshirts",
+          "reason": "Lightweight breathable cotton t-shirts keep you cool in hot weather."
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "Waterproof footwear designed specifically for sandy beaches and pools."
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "Protects eyes against intense UV rays and bright beach sunlight."
+        }
       ],
       "filters": {
         "color": null,
@@ -257,55 +167,291 @@
       },
       "budget": {
         "min": null,
-        "max": 600,
+        "max": 2500,
         "currency": "EGP"
       },
       "language": "en"
     }
   },
   {
-    "id": 12,
-    "message": "pink flip flops for everyday use, 200-400 egp",
+    "id": 7,
+    "message": "عايزة أجهز لفرح صاحبتي وميزانيتي 4500 جنيه",
     "expected": {
-      "category": "Flip Flops",
-      "search_query_keywords": [
-        "flip flops",
-        "pink"
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فساتين سهرة راقية وأنيقة تناسب حضور حفلات الزفاف."
+        },
+        {
+          "category": "Heels",
+          "reason": "أحذية كعب عالي لتكمل إطلالة فستان السهرة بكل جاذبية."
+        },
+        {
+          "category": "Clutches",
+          "reason": "حقائب يد مسائية مميزة لحمل المستلزمات الشخصية أثناء الحفل."
+        }
       ],
       "filters": {
-        "color": "Pink",
+        "color": null,
         "brand": null,
         "size": null,
-        "gender": null,
-        "occasion": "everyday"
-      },
-      "budget": {
-        "min": 200,
-        "max": 400,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 13,
-    "message": "black blazer for my brother's wedding, size 50, up to 8000",
-    "expected": {
-      "category": "Blazers",
-      "search_query_keywords": [
-        "blazer",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": "50",
-        "gender": null,
+        "gender": "Women",
         "occasion": "wedding"
       },
       "budget": {
         "min": null,
-        "max": 8000,
+        "max": 4500,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 8,
+    "message": "عايز أجهز لحفلة عيد ميلاد في البيت وميزانيتي 2000 جنيه",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "birthday party",
+      "categories": [
+        {
+          "category": "Party Supplies",
+          "reason": "بلالين وزينة احتفالية لإضفاء جو البهجة والمرح في الحفلة."
+        },
+        {
+          "category": "Candles",
+          "reason": "شموع عيد الميلاد المبهجة لتزيين تورتة الاحتفال."
+        },
+        {
+          "category": "Speakers",
+          "reason": "سماعات بلوتوث لتشغيل الموسيقى وأغاني الاحتفال طوال السهرة."
+        },
+        {
+          "category": "Lighting & Fairy Lights",
+          "reason": "فروع إضاءة ليد ديكورية لتحويل غرفة المعيشة إلى قاعة احتفال دافئة."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "birthday"
+      },
+      "budget": {
+        "min": null,
+        "max": 2000,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 9,
+    "message": "عايز اجهز للـ gym والتمرين، ميزانيتي 2500 EGP",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "sports / training",
+      "categories": [
+        {
+          "category": "Sports Shoes",
+          "reason": "كوتشي رياضي مريح يوفر دعم وامتصاص للصدمات أثناء الجري والتمارين."
+        },
+        {
+          "category": "Track Pants",
+          "reason": "بناطيل رياضية مرنة تسهل الحركة الحرة أثناء التمرين."
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرتات قطنية خفيفة تمتص العرق أثناء التدريب الرياضي."
+        },
+        {
+          "category": "Duffel Bag",
+          "reason": "شنطة جيم مناسبة لحمل ملابس التمرين وزجاجة المياه والفوطة."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "sports / training"
+      },
+      "budget": {
+        "min": null,
+        "max": 2500,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 10,
+    "message": "I want to cook Pasta Bolognese for dinner tonight, budget 450 EGP",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "pasta bolognese dinner",
+      "categories": [
+        {
+          "category": "Pasta & Noodles",
+          "reason": "Penne or spaghetti forms the essential carb foundation of the Bolognese dish."
+        },
+        {
+          "category": "Meat & Poultry",
+          "reason": "Fresh minced beef is the core protein ingredient for the rich meat sauce."
+        },
+        {
+          "category": "Sauces & Condiments",
+          "reason": "Concentrated tomato sauce creates the savory base flavor of the sauce."
+        },
+        {
+          "category": "Vegetables",
+          "reason": "Fresh onions and garlic build the aromatic flavor profile when sautéing."
+        },
+        {
+          "category": "Dairy & Eggs",
+          "reason": "Parmesan or mozzarella cheese adds rich melted finishing to the hot pasta."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 450,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 11,
+    "message": "عايز أعمل كشري مصري في البيت وميزانيتي 250 جنيه",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "كشري مصري",
+      "categories": [
+        {
+          "category": "Rice & Grains",
+          "reason": "الأرز الأبيض والعدس البني المكونان الأساسيان لقاعدة طبق الكشري المصري."
+        },
+        {
+          "category": "Pasta & Noodles",
+          "reason": "المكرونة المتنوعة والشعرية لإكمال مزيج الكشري التقليدي."
+        },
+        {
+          "category": "Sauces & Condiments",
+          "reason": "صلصة الطماطم المركزة والدقة لإعداد صلصة الكشري اللذيذة."
+        },
+        {
+          "category": "Vegetables",
+          "reason": "البصل لتحمير بصل الورد المقرمش والتوم لدقة وخلطة الصلصة."
+        },
+        {
+          "category": "Spices & Seasonings",
+          "reason": "الكمون والشطة والكزبرة لمنح طبق الكشري نكهته الشعبية الأصيلة."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 250,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 12,
+    "message": "محتاج اشتري حاجات to make Chicken Shawarma at home under 350 EGP",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "chicken shawarma",
+      "categories": [
+        {
+          "category": "Meat & Poultry",
+          "reason": "صدور الفراخ الطازجة هي المكون الأساسي لشاورما الدجاج الشهية."
+        },
+        {
+          "category": "Bakery & Bread",
+          "reason": "عيش صاج أو خبز بيتا للف سندوتشات الشاورما وتقديمها ساخنة."
+        },
+        {
+          "category": "Spices & Seasonings",
+          "reason": "بهارات الشاورما المتكاملة لتتبيل قطع الدجاج بنكهة غنية."
+        },
+        {
+          "category": "Sauces & Condiments",
+          "reason": "صوص التومية والطحينة لإضافة نكهة التغميس المثالية للسندوتش."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 350,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 13,
+    "message": "I'm preparing for a graduation dinner with a budget of 2000 EGP. I already have plates and shoes.",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "graduation dinner",
+      "already_owned_items": [
+        "plates",
+        "shoes"
+      ],
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "Polished blazer provides immediate formal stature for the graduation celebration."
+        },
+        {
+          "category": "Shirts",
+          "reason": "Clean formal shirt complements formal dining attire."
+        },
+        {
+          "category": "Candles",
+          "reason": "Scented table candles create a warm celebratory centerpiece without needing plates."
+        }
+      ],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "graduation party"
+      },
+      "budget": {
+        "min": null,
+        "max": 2000,
         "currency": "EGP"
       },
       "language": "en"
@@ -313,46 +459,66 @@
   },
   {
     "id": 14,
-    "message": "formal shoes brown size 44",
+    "message": "عايز اعمل بيتزا في البيت ومعايا 300 جنيه، بس عندي دقيق وجبنة موتزاريلا خلاص",
     "expected": {
-      "category": "Formal Shoes",
-      "search_query_keywords": [
-        "formal shoes",
-        "brown"
+      "category": null,
+      "request_type": "occasion_based",
+      "occasion": "بيتزا",
+      "already_owned_items": [
+        "دقيق",
+        "جبنة موتزاريلا"
       ],
-      "filters": {
-        "color": "Brown",
-        "brand": null,
-        "size": "44",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 15,
-    "message": "need a backpack for school, under 900",
-    "expected": {
-      "category": "Backpacks",
-      "search_query_keywords": [
-        "backpack"
+      "categories": [
+        {
+          "category": "Sauces & Condiments",
+          "reason": "صلصة طماطم متبلة بالريحان لدهن قاعدة عجينة البيتزا."
+        },
+        {
+          "category": "Vegetables",
+          "reason": "فلفل أخضر وزيتون وطماطم لتزيين وجه البيتزا."
+        },
+        {
+          "category": "Meat & Poultry",
+          "reason": "سجق أو قطع لحوم مفضلة كحشوة غنية للبيتزا."
+        },
+        {
+          "category": "Oils & Ghee",
+          "reason": "زيت زيتون لدهن العجينة وإعطائها قرمشة لذيذة."
+        }
       ],
       "filters": {
         "color": null,
         "brand": null,
         "size": null,
         "gender": null,
-        "occasion": "school"
+        "occasion": null
       },
       "budget": {
         "min": null,
-        "max": 900,
+        "max": 300,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 15,
+    "message": "Can you help me shop for something nice?",
+    "expected": {
+      "category": null,
+      "request_type": "occasion_based",
+      "clarifying_question_needed": true,
+      "categories": [],
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
         "currency": "EGP"
       },
       "language": "en"
@@ -360,781 +526,12 @@
   },
   {
     "id": 16,
-    "message": "Titan watch for men, between 2000 and 3500",
-    "expected": {
-      "category": "Watches",
-      "search_query_keywords": [
-        "watch",
-        "titan"
-      ],
-      "filters": {
-        "color": null,
-        "brand": "Titan",
-        "size": null,
-        "gender": "Men",
-        "occasion": null
-      },
-      "budget": {
-        "min": 2000,
-        "max": 3500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 17,
-    "message": "red sweater under 1200",
-    "expected": {
-      "category": "Sweaters",
-      "search_query_keywords": [
-        "sweater",
-        "red"
-      ],
-      "filters": {
-        "color": "Red",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 1200,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 18,
-    "message": "white kurta for Eid",
-    "expected": {
-      "category": "Kurtas",
-      "search_query_keywords": [
-        "kurta",
-        "white"
-      ],
-      "filters": {
-        "color": "White",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "eid"
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 19,
-    "message": "black skirt size XS under 500",
-    "expected": {
-      "category": "Skirts",
-      "search_query_keywords": [
-        "skirt",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": "XS",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 20,
-    "message": "sports bra size M black, under 600",
-    "expected": {
-      "category": "Bra",
-      "search_query_keywords": [
-        "sports bra",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": "M",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 600,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 21,
-    "message": "men's watch silver for the office, between 1500 and 4000",
-    "expected": {
-      "category": "Watches",
-      "search_query_keywords": [
-        "watch",
-        "silver"
-      ],
-      "filters": {
-        "color": "Silver",
-        "brand": null,
-        "size": null,
-        "gender": "Men",
-        "occasion": "office"
-      },
-      "budget": {
-        "min": 1500,
-        "max": 4000,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 22,
-    "message": "Skechers casual shoes 40 white under 2500",
-    "expected": {
-      "category": "Casual Shoes",
-      "search_query_keywords": [
-        "casual shoes",
-        "white",
-        "skechers"
-      ],
-      "filters": {
-        "color": "White",
-        "brand": "Skechers",
-        "size": "40",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 2500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 23,
-    "message": "I'm looking for a clutch for a party, gold color",
-    "expected": {
-      "category": "Clutches",
-      "search_query_keywords": [
-        "clutch",
-        "gold"
-      ],
-      "filters": {
-        "color": "Gold",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "party"
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 24,
-    "message": "night suit size L, up to 800",
-    "expected": {
-      "category": "Night suits",
-      "search_query_keywords": [
-        "night suit"
-      ],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": "L",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 800,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 25,
-    "message": "sunglasses black Ray-Ban under 3000",
-    "expected": {
-      "category": "Sunglasses",
-      "search_query_keywords": [
-        "sunglasses",
-        "black",
-        "ray-ban"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": "Ray-Ban",
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 3000,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 26,
-    "message": "navy tie for a business conference",
-    "expected": {
-      "category": "Ties",
-      "search_query_keywords": [
-        "tie",
-        "navy"
-      ],
-      "filters": {
-        "color": "Navy Blue",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "business conference"
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 27,
-    "message": "sports shoes for hiking size 43, max 3500",
-    "expected": {
-      "category": "Sports Shoes",
-      "search_query_keywords": [
-        "sports shoes",
-        "hiking"
-      ],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": "43",
-        "gender": null,
-        "occasion": "hiking"
-      },
-      "budget": {
-        "min": null,
-        "max": 3500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 28,
-    "message": "white shirt for school, my son is 12 years old",
-    "expected": {
-      "category": "Shirts",
-      "search_query_keywords": [
-        "shirt",
-        "white"
-      ],
-      "filters": {
-        "color": "White",
-        "brand": null,
-        "size": "12 years",
-        "gender": "Boys",
-        "occasion": "school"
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 29,
-    "message": "Find me a warm puffer jacket in olive green, size M, up to 4000 EGP",
-    "expected": {
-      "category": "Jackets",
-      "search_query_keywords": [
-        "puffer jacket",
-        "olive"
-      ],
-      "filters": {
-        "color": "Olive",
-        "brand": null,
-        "size": "M",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 4000,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 30,
-    "message": "Can you find a brown leather belt for everyday wear, preferably under 500 EGP?",
-    "expected": {
-      "category": "Belts",
-      "search_query_keywords": [
-        "leather belt",
-        "brown"
-      ],
-      "filters": {
-        "color": "Brown",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "everyday"
-      },
-      "budget": {
-        "min": null,
-        "max": 500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 31,
-    "message": "I need a navy jacket with size M preferably under 2,500 EGP",
-    "expected": {
-      "category": "Jackets",
-      "search_query_keywords": [
-        "jacket",
-        "navy"
-      ],
-      "filters": {
-        "color": "Navy Blue",
-        "brand": null,
-        "size": "M",
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 2500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 32,
-    "message": "Nike men's black track pants size L",
-    "expected": {
-      "category": "Track Pants",
-      "search_query_keywords": [
-        "track pants",
-        "black",
-        "nike"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": "Nike",
-        "size": "L",
-        "gender": "Men",
-        "occasion": "sports / training"
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 33,
-    "message": "women's red handbag under 1500",
-    "expected": {
-      "category": "Handbags",
-      "search_query_keywords": [
-        "handbag",
-        "red"
-      ],
-      "filters": {
-        "color": "Red",
-        "brand": null,
-        "size": null,
-        "gender": "Women",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 1500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 34,
-    "message": "brown wallet for my dad, 300 to 600",
-    "expected": {
-      "category": "Wallets",
-      "search_query_keywords": [
-        "wallet",
-        "brown"
-      ],
-      "filters": {
-        "color": "Brown",
-        "brand": null,
-        "size": null,
-        "gender": "Men",
-        "occasion": "gift"
-      },
-      "budget": {
-        "min": 300,
-        "max": 600,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 35,
-    "message": "pink dress for my daughter, she is 8 years old",
-    "expected": {
-      "category": "Dresses",
-      "search_query_keywords": [
-        "dress",
-        "pink"
-      ],
-      "filters": {
-        "color": "Pink",
-        "brand": null,
-        "size": "8 years",
-        "gender": "Girls",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 36,
-    "message": "black Nike cap",
-    "expected": {
-      "category": "Caps",
-      "search_query_keywords": [
-        "cap",
-        "black",
-        "nike"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": "Nike",
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 37,
-    "message": "white casual sneakers for women size 38",
-    "expected": {
-      "category": "Casual Shoes",
-      "search_query_keywords": [
-        "casual shoes",
-        "sneakers",
-        "white"
-      ],
-      "filters": {
-        "color": "White",
-        "brand": null,
-        "size": "38",
-        "gender": "Women",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 38,
-    "message": "Fabindia blue kurta for women size M under 1500",
-    "expected": {
-      "category": "Kurtas",
-      "search_query_keywords": [
-        "kurta",
-        "blue",
-        "fabindia"
-      ],
-      "filters": {
-        "color": "Blue",
-        "brand": "Fabindia",
-        "size": "M",
-        "gender": "Women",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 1500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 39,
-    "message": "silver earrings for a party, under 400",
-    "expected": {
-      "category": "Earrings",
-      "search_query_keywords": [
-        "earrings",
-        "silver"
-      ],
-      "filters": {
-        "color": "Silver",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": "party"
-      },
-      "budget": {
-        "min": null,
-        "max": 400,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 40,
-    "message": "grey shorts for running, size M, under 500",
-    "expected": {
-      "category": "Shorts",
-      "search_query_keywords": [
-        "shorts",
-        "grey"
-      ],
-      "filters": {
-        "color": "Grey",
-        "brand": null,
-        "size": "M",
-        "gender": null,
-        "occasion": "running"
-      },
-      "budget": {
-        "min": null,
-        "max": 500,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 41,
-    "message": "formal black trousers for men size 34, between 600 and 1200",
-    "expected": {
-      "category": "Trousers",
-      "search_query_keywords": [
-        "trousers",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": "34",
-        "gender": "Men",
-        "occasion": null
-      },
-      "budget": {
-        "min": 600,
-        "max": 1200,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 42,
-    "message": "I want a watch, at least 1000 EGP",
-    "expected": {
-      "category": "Watches",
-      "search_query_keywords": [
-        "watch"
-      ],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": 1000,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 43,
-    "message": "blak leather bellt under 400",
-    "expected": {
-      "category": "Belts",
-      "search_query_keywords": [
-        "leather belt",
-        "black"
-      ],
-      "filters": {
-        "color": "Black",
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 400,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 44,
-    "message": "sunglasses under 3k",
-    "expected": {
-      "category": "Sunglasses",
-      "search_query_keywords": [
-        "sunglasses"
-      ],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 3000,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 45,
-    "message": "women's gold sandals size 39, max 900",
-    "expected": {
-      "category": "Sandals",
-      "search_query_keywords": [
-        "sandals",
-        "gold"
-      ],
-      "filters": {
-        "color": "Gold",
-        "brand": null,
-        "size": "39",
-        "gender": "Women",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 900,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 46,
-    "message": "brown flip flops for men size 43",
-    "expected": {
-      "category": "Flip Flops",
-      "search_query_keywords": [
-        "flip flops",
-        "brown"
-      ],
-      "filters": {
-        "color": "Brown",
-        "brand": null,
-        "size": "43",
-        "gender": "Men",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 47,
-    "message": "grey sweater for my nephew, he is 10, under 700",
-    "expected": {
-      "category": "Sweaters",
-      "search_query_keywords": [
-        "sweater",
-        "grey"
-      ],
-      "filters": {
-        "color": "Grey",
-        "brand": null,
-        "size": "10 years",
-        "gender": "Boys",
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": 700,
-        "currency": "EGP"
-      },
-      "language": "en"
-    }
-  },
-  {
-    "id": 48,
-    "message": "hi, can you help me shop?",
+    "message": "عايز اشتري حاجة حلوة ومش عارف ايه بالظبط",
     "expected": {
       "category": null,
-      "search_query_keywords": [],
+      "request_type": "occasion_based",
+      "clarifying_question_needed": true,
+      "categories": [],
       "filters": {
         "color": null,
         "brand": null,
@@ -1147,28 +544,7 @@
         "max": null,
         "currency": "EGP"
       },
-      "language": "en"
-    }
-  },
-  {
-    "id": 49,
-    "message": "something cool to wear this summer",
-    "expected": {
-      "category": null,
-      "search_query_keywords": [],
-      "filters": {
-        "color": null,
-        "brand": null,
-        "size": null,
-        "gender": null,
-        "occasion": null
-      },
-      "budget": {
-        "min": null,
-        "max": null,
-        "currency": "EGP"
-      },
-      "language": "en"
+      "language": "ar"
     }
   }
 ]

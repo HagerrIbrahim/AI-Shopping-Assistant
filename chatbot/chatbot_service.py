@@ -1,4 +1,3 @@
-
 import json
 import re
 from copy import deepcopy
@@ -9,52 +8,164 @@ from pydantic import ValidationError
 from schemas import ShoppingRequest
 
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "qwen2.5:3b"
-OCCASION_PATTERN = re.compile(
-    r"\b(university|work|wedding|party|travel|everyday(?:\s+use)?)\b",
-    re.IGNORECASE,
-)
+import os
 
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/chat")
+MODEL_NAME = os.getenv("SHOPPING_MODEL_NAME", "qwen3")
+
+# Allowed values taken from the product catalog and domain categories:
+ALLOWED_CATEGORIES = [
+    # Fashion & Apparel
+    "Tshirts", "Shirts", "Tops", "Tunics", "Kurtas", "Kurtis", "Kurta Sets",
+    "Sweatshirts", "Sweaters", "Jackets", "Blazers", "Dresses", "Skirts",
+    "Jeans", "Trousers", "Shorts", "Track Pants", "Leggings", "Capris",
+    "Lounge Pants", "Night suits", "Nightdress", "Sarees", "Dupatta",
+    "Bra", "Briefs", "Boxers", "Trunk", "Innerwear Vests", "Socks",
+    "Casual Shoes", "Sports Shoes", "Formal Shoes", "Heels", "Flats",
+    "Sandals", "Sports Sandals", "Flip Flops",
+    # Accessories & Jewellery
+    "Watches", "Sunglasses", "Belts", "Wallets", "Ties", "Cufflinks",
+    "Scarves", "Stoles", "Caps", "Handbags", "Clutches", "Backpacks",
+    "Duffel Bag", "Laptop Bag", "Earrings", "Necklace and Chains", "Pendant",
+    "Ring", "Bangle", "Bracelet", "Jewellery Set", "Accessory Gift Set",
+    # Electronics
+    "Headphones", "Smartwatches", "Speakers", "Power Banks", "Chargers & Cables",
+    # Gifts & Fragrance
+    "Perfumes & Fragrances", "Gift Sets", "Photo Frames",
+    # Decoration & Home
+    "Candles", "Lighting & Fairy Lights", "Wall Art", "Cushions & Covers",
+    "Tableware & Dinnerware", "Party Supplies",
+    # Supermarket & Food Ingredients
+    "Vegetables", "Fruits", "Meat & Poultry", "Seafood", "Dairy & Eggs",
+    "Bakery & Bread", "Rice & Grains", "Pasta & Noodles", "Oils & Ghee",
+    "Spices & Seasonings", "Sauces & Condiments", "Canned Food", "Beverages",
+]
+ALLOWED_COLORS = [
+    "Beige", "Black", "Blue", "Bronze", "Brown", "Burgundy", "Charcoal",
+    "Coffee Brown", "Copper", "Cream", "Fluorescent Green", "Gold", "Green",
+    "Grey", "Grey Melange", "Khaki", "Lavender", "Lime Green", "Magenta",
+    "Maroon", "Mauve", "Metallic", "Multi", "Mushroom Brown", "Mustard",
+    "Navy Blue", "Nude", "Off White", "Olive", "Orange", "Peach", "Pink",
+    "Purple", "Red", "Rose", "Rust", "Sea Green", "Silver", "Skin", "Steel",
+    "Tan", "Taupe", "Teal", "Turquoise Blue", "White", "Yellow",
+]
 
 SYSTEM_PROMPT = """
-You are the request-understanding component of an AI Shopping Assistant.
+You are Savi, the request-understanding and shopping-planner component of an AI Shopping Assistant.
 
-Convert the customer's shopping message into a JSON object containing
-exactly these top-level fields:
+Convert the customer's message into a JSON object matching the ShoppingRequest schema.
 
-- category: string
-- search_query: string
-- filters: object with color, brand, size, occasion
+JSON top-level fields:
+- request_type: "specific_product" or "occasion_based"
+- category: string or null (used for specific_product requests; must be null for occasion_based)
+- search_query: string or null (used for specific_product requests; must be null for occasion_based)
+- occasion: string or null (the stated or inferred occasion, event, trip, or meal/goal, e.g. "graduation dinner", "beach vacation", "pasta bolognese", "koshary dinner")
+- categories: array of objects (used for occasion_based requests)
+  Each object MUST contain:
+  - category: string (EXACT match from the allowed catalog categories list below)
+  - reason: string (a concise, practical reasoning text explaining WHY this category is relevant to the occasion/goal)
+  - keywords: array of concise search keywords for this category
+- already_owned_items: array of strings (items the customer explicitly mentions already owning or having, e.g. ["plates", "shoes", "rice", "blazer", "oil"])
+- clarifying_question: string or null (ask one concise clarifying question ONLY if the request is too vague/ambiguous to infer any meaningful categories or occasion; otherwise null)
+- filters: object with color, brand, size, gender, occasion
 - budget: object with min, max, currency
-- language: "en"
+- language: "en", "ar", or "mixed"
 
 Rules:
-1. Understand English shopping requests only. Do not translate other languages.
-2. Extract every product attribute and budget detail explicitly stated in the
-    customer's message; do not leave an explicitly stated attribute null.
-3. Set filters.occasion when a use or occasion is mentioned, including
-    university, work, wedding, party, travel, and everyday use. For example,
-    "for university" means occasion is "university".
-4. Interpret "under X" as budget.max X and "over X" as budget.min X.
-5. Use null only when information is not provided and cannot reasonably be
-    inferred. Do not guess missing product preferences.
-6. Use EGP as the default currency when no currency is specified.
-7. Represent prices as numbers, not strings.
-8. Always set "language" to "en".
-9. Keep search_query concise and useful for product retrieval.
-10. Do not invent a brand, size, color, occasion, or budget.
-11. Return only a JSON object with exactly the required fields. Do not include
-    Markdown or explanations.
+1. Detect request_type:
+   - "specific_product": Customer asks for a single specific product or ingredient (e.g. "I need a navy blazer", "عايز كوتشي رياضي", "black handbag under 1500", "كيلو رز بسمتي", "scented candles").
+     Set request_type="specific_product", category to the matching allowed category, search_query to search keywords, categories to [], and occasion to null.
+   - "occasion_based": Customer mentions an occasion, event, trip, general goal, or a meal to prepare (e.g. "I'm preparing for a graduation dinner", "going on vacation", "عايزة أجهز لفرح صاحبتي", "prepare for university", "I want to cook Koshary", "عايز اعمل مكرونة بشاميل").
+     Set request_type="occasion_based", category=null, search_query=null, and populate "categories" with ALL genuinely relevant categories from the allowed list across fashion, electronics, gifts, home decor, and food ingredients.
+2. Occasion & Meal-Based Recommendations:
+   - For occasion_based requests, identify ALL categories genuinely helpful for that event or meal.
+   - Meal-based requests: When a user requests a meal or dish, treat it as ordinary occasion-based shopping—identify its essential ingredients across the grocery categories (e.g., Rice & Grains, Pasta & Noodles, Meat & Poultry, Vegetables, Sauces & Condiments, Spices & Seasonings).
+   - For EVERY category in "categories", provide a practical "reason" explaining how it serves the customer's goal.
+   - Extract already_owned_items (e.g. "I already have plates and rice" -> ["plates", "rice"]). CRITICAL: NEVER include a category in "categories" if the customer already owns items of that category.
+3. Language Consistency (CRITICAL):
+   - The reasoning in "reason", any "clarifying_question", and any descriptive text MUST use the EXACT same language as the customer's message:
+     - If the user writes in Arabic / Egyptian Arabic (e.g. "عايزة أجهز لفرح" / "عايز اعمل كشري"), write the "reason" in natural Arabic/Egyptian Arabic, and any "clarifying_question" in Arabic.
+     - If the user writes in English, write the "reason" and "clarifying_question" in English.
+     - If the user writes in mixed Arabic/English, write the "reason" and "clarifying_question" in mixed/bilingual phrasing.
+   - Catalog category names in "category" MUST ALWAYS remain the exact standardized English names from the allowed catalog list below for system lookup.
+4. Ambiguity Handling:
+   - If the request is so broad that no occasion, meal, or categories can be deduced (e.g. "can you help me shop?", "عايز اشتري حاجة ومش عارف"), provide one polite clarifying_question in the customer's language and leave categories empty.
+5. Gender and Filters:
+   - Infer gender from context when mentioned ("mom", "مراتي", "حريمي", "sister" -> "Women"; "dad", "ابني", "رجالي", "brother" -> "Men").
+6. Budget:
+   - "under 2000" / "أقل من 2000" / "max 2000" -> min=null, max=2000.
+   - "between 500 and 1500" -> min=500, max=1500.
+   - Default currency is "EGP".
+7. Return ONLY a valid JSON object matching this schema. No markdown wrapping outside the JSON.
+"""
+
+SYSTEM_PROMPT += (
+    """
+Allowed catalog categories (copy exactly, including capital letters and spaces):
+"""
+    + ", ".join(ALLOWED_CATEGORIES)
+    + """
+
+Allowed colors (copy exactly):
+"""
+    + ", ".join(ALLOWED_COLORS)
+    + """
+
+Mapping examples:
+- "sneakers" / "كوتشي" -> "Sports Shoes"
+- "dress" / "فستان" / "دريس" -> "Dresses"
+- "blazer" / "بليزر" / "بدلة" -> "Blazers"
+- "headphone" / "سماعات رأس" / "سماعة" -> "Headphones"
+- "candle" / "شموع" / "شمع" -> "Candles"
+- "plates" / "dishes" / "أطباق" / "صحون" -> "Tableware & Dinnerware"
+- "speaker" / "صب" / "مكبر صوت" -> "Speakers"
+- "fairy lights" / "إضاءة" / "حبل نور" -> "Lighting & Fairy Lights"
+- "party decor" / "زينة" / "بلالين" -> "Party Supplies"
+- "navy" / "كحلي" -> "Navy Blue"
+- "white" / "أبيض" -> "White"
+- "black" / "أسود" -> "Black"
+Never output a category or color that is not in the lists above.
+"""
+)
+
+SPELLING_CORRECTION_PROMPT = """
+Correct only clear spelling or typing mistakes in an English shopping request.
+Use context to infer the intended words. Preserve the request's meaning, proper
+nouns, quantities, and budget; do not add or remove details. Leave ambiguous
+words unchanged. Return only a JSON object with a string field named
+corrected_message.
 """
 
 
-def _extract_explicit_occasion(message: str) -> str | None:
-    match = OCCASION_PATTERN.search(message)
-    if match is None:
+def _match_allowed(value: str, allowed: list[str]) -> str:
+    """Return the allowed value that equals `value` ignoring case/spacing."""
+    wanted = " ".join(value.lower().split())
+    for item in allowed:
+        if item.lower() == wanted:
+            return item
+    return value
+
+
+def _singularized_words(value: str) -> list[str]:
+    words = re.findall(r"[a-z0-9]+", value.casefold())
+    return [word[:-1] if len(word) > 3 and word.endswith("s") else word for word in words]
+
+
+def _infer_category(search_query: object) -> str | None:
+    if not isinstance(search_query, str):
         return None
 
-    return " ".join(match.group(1).lower().split())
+    query_words = _singularized_words(search_query)
+    matches = []
+    for category in ALLOWED_CATEGORIES:
+        category_words = _singularized_words(category)
+        width = len(category_words)
+        if any(
+            query_words[index:index + width] == category_words
+            for index in range(len(query_words) - width + 1)
+        ):
+            matches.append(category)
+    return matches[0] if len(matches) == 1 else None
 
 
 class OllamaConnectionError(RuntimeError):
@@ -73,21 +184,60 @@ class ModelJSONError(OllamaResponseError):
     """Raised when the model response content is not valid JSON."""
 
 
-def get_model_output(message: str, model_name: str = MODEL_NAME) -> str:
+# Occasion pattern fallback for explicit mentions
+OCCASION_MAPPINGS = [
+    (re.compile(r"\b(job\s+interview|interview|انترفيو|مقابل[ةه]\s*عمل)\b", re.IGNORECASE), "job interview"),
+    (re.compile(r"\b(graduation(?:\s+party)?|تخرج)\b", re.IGNORECASE), "graduation party"),
+    (re.compile(r"\b(wedding|فرح|زفاف|عرس)\b", re.IGNORECASE), "wedding"),
+    (re.compile(r"\b(engagement|خطوب[ةه])\b", re.IGNORECASE), "engagement"),
+    (re.compile(r"\b(university|college|جامع[ةه]|كلي[ةه])\b", re.IGNORECASE), "university"),
+    (re.compile(r"\b(work|office|شغل|عمل|مكتب)\b", re.IGNORECASE), "work"),
+    (re.compile(r"\b(party|حفل[ةه]|سهر[ةه])\b", re.IGNORECASE), "party"),
+    (re.compile(r"\b(travel|سفر|رحل[ةه])\b", re.IGNORECASE), "travel"),
+    (re.compile(r"\b(everyday(?:\s+use)?|يومي|خروج(?:ات)?\s*يومي[ةه]?)\b", re.IGNORECASE), "everyday"),
+    (re.compile(r"\b(beach|بحر|مصيف|شاطئ)\b", re.IGNORECASE), "beach"),
+    (re.compile(r"\b(gym|sports?|تمرين|جيم|رياض[ةه])\b", re.IGNORECASE), "sports / training"),
+    (re.compile(r"\b(gift|birthday|هدي[ةه]|عيد\s*ميلاد)\b", re.IGNORECASE), "gift"),
+    (re.compile(r"\b(eid|عيد)\b", re.IGNORECASE), "eid"),
+    (re.compile(r"\b(school|مدرس[ةه])\b", re.IGNORECASE), "school"),
+]
+
+
+def _extract_explicit_occasion(message: str) -> str | None:
+    for pattern, occasion in OCCASION_MAPPINGS:
+        if pattern.search(message):
+            return occasion
+    return None
+
+
+def _detect_language(message: str, model_lang: str | None = None) -> str:
+    if model_lang in ("en", "ar", "mixed"):
+        return model_lang
+    has_arabic = bool(re.search(r"[\u0600-\u06FF]", message))
+    has_english = bool(re.search(r"[a-zA-Z]", message))
+    if has_arabic and has_english:
+        return "mixed"
+    elif has_arabic:
+        return "ar"
+    return "en"
+
+
+def get_model_output(
+    message: str,
+    model_name: str = MODEL_NAME,
+    system_prompt: str = SYSTEM_PROMPT,
+) -> str:
     """Send a message to Ollama and return its raw response content."""
     if not message.strip():
         raise ValueError("Customer message cannot be empty.")
-    if any(character.isalpha() and not character.isascii() for character in message):
-        raise ValueError(
-            "Please enter your shopping request in English using English letters."
-        )
 
     payload = {
         "model": model_name,
         "stream": False,
         "format": "json",
+        "options": {"temperature": 0},
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": message},
         ],
     }
@@ -123,34 +273,195 @@ def get_model_output(message: str, model_name: str = MODEL_NAME) -> str:
 
 
 def decode_model_output(model_output: str) -> object:
-    """Parse the model's JSON without applying service post-processing."""
+    """Convert JSON string returned by the model into a Python dictionary."""
+    text = model_output.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*\n?", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\n?```\s*$", "", text).strip()
     try:
-        return json.loads(model_output)
+        return json.loads(text)
     except (ValueError, TypeError) as exc:
-        raise ModelJSONError("Ollama returned invalid JSON.") from exc
+        raise ModelJSONError("Model returned invalid JSON.") from exc
+
+
+CATEGORY_SYNONYMS = {
+    "Tableware & Dinnerware": ["plate", "plates", "dish", "dishes", "cutlery", "spoon", "fork", "طبقة", "اطباق", "أطباق", "صحون", "مواعين"],
+    "Formal Shoes": ["shoe", "shoes", "formal shoe", "جزمة", "حذاء", "شوز"],
+    "Casual Shoes": ["shoe", "shoes", "sneaker", "sneakers", "كوتشي", "شوز", "حذاء"],
+    "Sports Shoes": ["shoe", "shoes", "sneaker", "sneakers", "running shoe", "كوتشي", "حذاء رياضي"],
+    "Heels": ["heel", "heels", "high heel", "كعب"],
+    "Flats": ["flat", "flats", "باليرينا"],
+    "Sandals": ["sandal", "sandals", "صندل"],
+    "Flip Flops": ["flip flop", "flip flops", "slipper", "slippers", "شبشب", "سليبر"],
+    "Blazers": ["blazer", "blazers", "suit", "بدلة", "بليزر"],
+    "Shirts": ["shirt", "shirts", "قميص", "قمصان"],
+    "Tshirts": ["tshirt", "t-shirt", "تيشيرت", "تي شيرت"],
+    "Dresses": ["dress", "dresses", "فستان", "فساتين", "دريس"],
+    "Ties": ["tie", "ties", "كرافتة", "كرافات", "ربطة عنق"],
+    "Watches": ["watch", "watches", "ساعة", "ساعات"],
+    "Smartwatches": ["smartwatch", "smart watch", "ساعة سمارت", "ساعة ذكية"],
+    "Headphones": ["headphone", "headphones", "earphone", "earphones", "سماعة", "سماعات"],
+    "Speakers": ["speaker", "speakers", "صب", "مكبر صوت"],
+    "Candles": ["candle", "candles", "شمع", "شموع"],
+    "Sunglasses": ["sunglasses", "sun glasses", "نظارة شمس", "نضارة شمس", "نظارة", "نضارة"],
+    "Backpacks": ["backpack", "backpacks", "شنطة ظهر", "باك باك"],
+    "Handbags": ["handbag", "handbags", "purse", "شنطة يد", "شنطة حريمي"],
+    "Laptop Bag": ["laptop bag", "شنطة لابتوب"],
+    "Power Banks": ["power bank", "powerbank", "باور بانك"],
+    "Lighting & Fairy Lights": ["fairy lights", "lights", "lighting", "حبل نور", "إضاءة", "اضاءة"],
+    "Party Supplies": ["party supplies", "balloons", "decorations", "زينة", "بلالين"],
+    # Grocery & Food Ingredients
+    "Rice & Grains": ["rice", "grain", "grains", "lentils", "ارز", "رز", "حبوب", "عدس"],
+    "Pasta & Noodles": ["pasta", "noodles", "spaghetti", "مكرونة", "نودلز", "اسباجتي"],
+    "Oils & Ghee": ["oil", "ghee", "butter", "زيت", "سمنة", "زبدة"],
+    "Dairy & Eggs": ["milk", "cheese", "eggs", "egg", "yogurt", "لبن", "حليب", "جبنة", "بيض", "زبادي"],
+    "Meat & Poultry": ["meat", "chicken", "beef", "poultry", "لحمة", "لحم", "فراخ", "دجاج"],
+    "Bakery & Bread": ["bread", "flour", "عيش", "خبز", "دقيق"],
+    "Sauces & Condiments": ["sauce", "tomato paste", "صلصة", "صوص"],
+    "Spices & Seasonings": ["spices", "seasoning", "salt", "pepper", "بهارات", "توابل", "ملح", "فلفل"],
+    "Vegetables": ["vegetables", "onion", "onions", "tomato", "tomatoes", "garlic", "خضار", "بصل", "طماطم", "توم", "ثوم"],
+}
+
+
+def _is_category_owned(category: str, owned_items: list[str]) -> bool:
+    """Return True if any item in owned_items corresponds to this category."""
+    if not owned_items:
+        return False
+    cat_lower = category.lower()
+    for owned in owned_items:
+        if not owned or not isinstance(owned, str):
+            continue
+        o_lower = owned.strip().lower()
+        if not o_lower:
+            continue
+        if o_lower in cat_lower or cat_lower in o_lower:
+            return True
+        o_words = [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in o_lower.split()]
+        cat_words = [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in cat_lower.split()]
+        if any(w in cat_words for w in o_words):
+            return True
+        synonyms = CATEGORY_SYNONYMS.get(category, [])
+        for syn in synonyms:
+            if syn.lower() in o_lower or o_lower in syn.lower():
+                return True
+    return False
 
 
 def postprocess_model_output(message: str, parsed_output: object) -> object:
-    """Apply the existing deterministic occasion and language normalization."""
+    """Apply deterministic category, color, occasion, already-owned exclusion, and language normalization."""
     parsed_output = deepcopy(parsed_output)
     if isinstance(parsed_output, dict):
-        explicit_occasion = _extract_explicit_occasion(message)
-        if explicit_occasion is not None:
-            filters = parsed_output.get("filters")
-            if filters is None:
-                filters = {}
-            if isinstance(filters, dict):
-                filters["occasion"] = explicit_occasion
-                parsed_output["filters"] = filters
+        search_query = parsed_output.get("search_query")
+        if search_query is not None and not isinstance(search_query, str):
+            parsed_output["search_query"] = str(search_query)
 
-        # Language is fixed by the service, not classified by the model.
-        parsed_output["language"] = "en"
+        # Detect request_type if missing
+        req_type = parsed_output.get("request_type")
+        cats = parsed_output.get("categories")
+        if not req_type:
+            if isinstance(cats, list) and len(cats) > 0:
+                req_type = "occasion_based"
+            elif parsed_output.get("category"):
+                req_type = "specific_product"
+            else:
+                req_type = "specific_product"
+        parsed_output["request_type"] = req_type
+
+        # Extract / sanitize already_owned_items
+        owned = parsed_output.get("already_owned_items")
+        if not isinstance(owned, list):
+            owned = []
+        # Fallback regex for common ownership phrases if model missed it
+        owned_patterns = [
+            r"(?:already have|already got|already own|i have)\s+([a-zA-Z\s,]+?)(?:\.|$|,|\band\b)",
+            r"(?:معايا|عندي|اشتريت خلاص)\s+([\u0600-\u06FF\s]+?)(?:\.|$|,|\bو\b)",
+        ]
+        for pat in owned_patterns:
+            for match in re.finditer(pat, message, re.IGNORECASE):
+                extracted = match.group(1).strip()
+                if extracted and extracted not in owned:
+                    owned.append(extracted)
+        parsed_output["already_owned_items"] = owned
+
+        # Process occasion & categories
+        filters = parsed_output.get("filters")
+        if not isinstance(filters, dict):
+            filters = {}
+            parsed_output["filters"] = filters
+
+        # Occasion fallback
+        occasion = parsed_output.get("occasion") or filters.get("occasion")
+        if not occasion:
+            explicit_occasion = _extract_explicit_occasion(message)
+            if explicit_occasion is not None:
+                occasion = explicit_occasion
+                filters["occasion"] = explicit_occasion
+        parsed_output["occasion"] = occasion
+
+        if req_type == "occasion_based":
+            parsed_output["category"] = None
+            parsed_output["search_query"] = None
+            raw_cats = parsed_output.get("categories")
+            cleaned_cats = []
+            if isinstance(raw_cats, list):
+                seen_categories = set()
+                for rec in raw_cats:
+                    if not isinstance(rec, dict):
+                        continue
+                    cat_name = rec.get("category", "")
+                    if not isinstance(cat_name, str) or not cat_name.strip():
+                        continue
+                    matched_cat = _match_allowed(cat_name, ALLOWED_CATEGORIES)
+                    if matched_cat not in ALLOWED_CATEGORIES:
+                        continue
+                    # Check if already owned
+                    if _is_category_owned(matched_cat, owned):
+                        continue
+                    if matched_cat in seen_categories:
+                        continue
+                    seen_categories.add(matched_cat)
+
+                    # Ensure reasoning text is present
+                    reason = rec.get("reason")
+                    if not isinstance(reason, str) or len(reason.strip()) < 5:
+                        reason = f"{matched_cat} is well-suited for {occasion or 'this occasion'}."
+                    else:
+                        reason = reason.strip()
+
+                    keywords = rec.get("keywords")
+                    if not isinstance(keywords, list):
+                        keywords = [matched_cat.lower()]
+                    else:
+                        keywords = [str(k) for k in keywords if k]
+
+                    cleaned_cats.append({
+                        "category": matched_cat,
+                        "reason": reason,
+                        "keywords": keywords,
+                    })
+            parsed_output["categories"] = cleaned_cats
+        else:
+            # specific_product
+            category = parsed_output.get("category")
+            if isinstance(category, str) and category.strip():
+                parsed_output["category"] = _match_allowed(category, ALLOWED_CATEGORIES)
+            elif category is not None and not isinstance(category, str):
+                parsed_output["category"] = None
+            parsed_output["categories"] = []
+
+        # Color normalization (model translates to English; normalize casing against ALLOWED_COLORS)
+        color = filters.get("color")
+        if isinstance(color, str):
+            filters["color"] = _match_allowed(color, ALLOWED_COLORS)
+
+        # Language detection / normalization
+        parsed_output["language"] = _detect_language(message, parsed_output.get("language"))
 
     return parsed_output
 
 
 def parse_model_output(message: str, model_output: str) -> object:
-    """Parse model JSON and apply the same deterministic service normalizations."""
+    """Parse model JSON and apply deterministic service normalizations."""
     return postprocess_model_output(message, decode_model_output(model_output))
 
 
@@ -159,8 +470,8 @@ def understand_request(
     model_name: str = MODEL_NAME,
 ) -> ShoppingRequest:
     """Convert a customer message into a validated shopping request."""
-    model_output = get_model_output(message, model_name)
-    parsed_output = parse_model_output(message, model_output)
+    raw_output = get_model_output(message, model_name)
+    parsed_output = parse_model_output(message, raw_output)
 
     if not isinstance(parsed_output, dict):
         raise OllamaResponseError("Ollama response must contain a JSON object.")

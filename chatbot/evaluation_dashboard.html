@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shopping Assistant - Model Results Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { margin-bottom: 8px; color: var(--accent); }
+        .subtitle { color: var(--text-muted); margin-bottom: 24px; }
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            outline: none;
+        }
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            color: var(--text);
+            border-color: var(--accent);
+            background: #1e3a5f;
+        }
+        .query-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+        .query-card:hover {
+            border-color: var(--accent);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .badge-pass { background: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .badge-fail { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge-lang { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+        .badge-vague { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .query-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .rtl { direction: rtl; text-align: right; }
+        .diff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        @media (max-width: 768px) {
+            .diff-grid { grid-template-columns: 1fr; }
+        }
+        .diff-col {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        .diff-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        pre {
+            margin: 0;
+            font-family: "Consolas", monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #e2e8f0;
+        }
+        .field-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Shopping Assistant: Model Results Dashboard</h1>
+        <div class="subtitle">Inspect individual shopping requests and model extractions across Arabic, English, and Vague queries.</div>
+
+        <div class="controls">
+            <input type="text" id="search" class="search-box" placeholder="Search query or keyword..." oninput="filterCards()">
+            <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+            <button class="filter-btn" onclick="setFilter('pass', this)">Passed</button>
+            <button class="filter-btn" onclick="setFilter('fail', this)">Divergent / Failed</button>
+            <button class="filter-btn" onclick="setFilter('ar', this)">Arabic (ar)</button>
+            <button class="filter-btn" onclick="setFilter('mixed', this)">Mixed</button>
+            <button class="filter-btn" onclick="setFilter('vague', this)">Vague Queries</button>
+        </div>
+
+        <div id="cards-container"></div>
+    </div>
+
+    <script>
+        const reportData = [{"model_name": "mock-baseline", "results": [{"test_id": 1, "message": "looking for a navy blazer for a job interview, max 3000 EGP", "language": "en", "is_vague": false, "latency": 3.7400051951408386e-05, "raw_output": "{\"category\": null, \"search_query\": \"looking for a navy blazer for \", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "looking for a navy blazer for ", "occasion": "job interview", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "job interview"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": false, "filter_precision": 1.0, "filter_recall": 0.5, "filter_f1": 0.6666666666666666, "budget_match": false, "language_match": true, "expected": {"category": "Blazers", "search_query_keywords": ["blazer", "navy"], "filters": {"color": "Navy Blue", "brand": null, "size": null, "gender": null, "occasion": "job interview"}, "budget": {"min": null, "max": 3000, "currency": "EGP"}, "language": "en"}}, {"test_id": 2, "message": "Anker wireless noise cancelling headphones under 2000", "language": "en", "is_vague": false, "latency": 2.7299858629703522e-05, "raw_output": "{\"category\": null, \"search_query\": \"Anker wireless noise cancellin\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "Anker wireless noise cancellin", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": false, "filter_precision": 0.0, "filter_recall": 0.0, "filter_f1": 0.0, "budget_match": false, "language_match": true, "expected": {"category": "Headphones", "search_query_keywords": ["wireless headphones", "anker"], "filters": {"color": null, "brand": "Anker", "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 2000, "currency": "EGP"}, "language": "en"}}, {"test_id": 3, "message": "عايز كيلو أرز مصري أبيض من الضحى أقل من 50 جنيه", "language": "ar", "is_vague": false, "latency": 5.349982529878616e-05, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0643\\u064a\\u0644\\u0648 \\u0623\\u0631\\u0632 \\u0645\\u0635\\u0631\\u064a \\u0623\\u0628\\u064a\\u0636 \\u0645\\u0646 \\u0627\\u0644\\u0636\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز كيلو أرز مصري أبيض من الض", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": false, "filter_precision": 0.0, "filter_recall": 0.0, "filter_f1": 0.0, "budget_match": false, "language_match": true, "expected": {"category": "Rice & Grains", "search_query_keywords": ["أرز مصري أبيض"], "filters": {"color": "White", "brand": "Al-Doha", "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 50, "currency": "EGP"}, "language": "ar"}}, {"test_id": 4, "message": "عايز كوتشي أسود size 42 for everyday use under 1500 EGP", "language": "mixed", "is_vague": false, "latency": 1.2800097465515137e-05, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0643\\u0648\\u062a\\u0634\\u064a \\u0623\\u0633\\u0648\\u062f size 42 for ev\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز كوتشي أسود size 42 for ev", "occasion": "everyday", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "everyday"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": false, "filter_precision": 1.0, "filter_recall": 0.3333333333333333, "filter_f1": 0.5, "budget_match": false, "language_match": false, "expected": {"category": "Casual Shoes", "search_query_keywords": ["كوتشي أسود"], "filters": {"color": "Black", "brand": null, "size": "42", "gender": null, "occasion": "everyday"}, "budget": {"min": null, "max": 1500, "currency": "EGP"}, "language": "mixed"}}, {"test_id": 5, "message": "I'm preparing for a graduation dinner with a budget of 3000 EGP.", "language": "en", "is_vague": true, "latency": 1.5400350093841553e-05, "raw_output": "{\"category\": null, \"search_query\": \"I'm preparing for a graduation\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "I'm preparing for a graduation", "occasion": "graduation party", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "graduation party"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "graduation dinner", "categories": [{"category": "Blazers", "reason": "Blazers provide a sharp and dignified formal appearance for a graduation dinner celebration."}, {"category": "Formal Shoes", "reason": "Polished dress shoes complement formal dinner attire perfectly."}, {"category": "Shirts", "reason": "A clean dress shirt serves as the core base for a refined graduation look."}, {"category": "Candles", "reason": "Elegant table candles add celebratory warmth and sophisticated dining ambiance."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "graduation party"}, "budget": {"min": null, "max": 3000, "currency": "EGP"}, "language": "en"}}, {"test_id": 6, "message": "Going on a beach vacation next week, budget is 2500 EGP.", "language": "en", "is_vague": true, "latency": 1.2900680303573608e-05, "raw_output": "{\"category\": null, \"search_query\": \"Going on a beach vacation next\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "Going on a beach vacation next", "occasion": "beach", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "beach"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "beach vacation", "categories": [{"category": "Shorts", "reason": "Quick-drying swim and casual shorts are essential for warm beach days."}, {"category": "Tshirts", "reason": "Lightweight breathable cotton t-shirts keep you cool in hot weather."}, {"category": "Flip Flops", "reason": "Waterproof footwear designed specifically for sandy beaches and pools."}, {"category": "Sunglasses", "reason": "Protects eyes against intense UV rays and bright beach sunlight."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "beach"}, "budget": {"min": null, "max": 2500, "currency": "EGP"}, "language": "en"}}, {"test_id": 7, "message": "عايزة أجهز لفرح صاحبتي وميزانيتي 4500 جنيه", "language": "ar", "is_vague": true, "latency": 9.80030745267868e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632\\u0629 \\u0623\\u062c\\u0647\\u0632 \\u0644\\u0641\\u0631\\u062d \\u0635\\u0627\\u062d\\u0628\\u062a\\u064a \\u0648\\u0645\\u064a\\u0632\\u0627\\u0646\\u064a\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايزة أجهز لفرح صاحبتي وميزاني", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 0.0, "filter_recall": 0.0, "filter_f1": 0.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "wedding", "categories": [{"category": "Dresses", "reason": "فساتين سهرة راقية وأنيقة تناسب حضور حفلات الزفاف."}, {"category": "Heels", "reason": "أحذية كعب عالي لتكمل إطلالة فستان السهرة بكل جاذبية."}, {"category": "Clutches", "reason": "حقائب يد مسائية مميزة لحمل المستلزمات الشخصية أثناء الحفل."}], "filters": {"color": null, "brand": null, "size": null, "gender": "Women", "occasion": "wedding"}, "budget": {"min": null, "max": 4500, "currency": "EGP"}, "language": "ar"}}, {"test_id": 8, "message": "عايز أجهز لحفلة عيد ميلاد في البيت وميزانيتي 2000 جنيه", "language": "ar", "is_vague": true, "latency": 8.500181138515472e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0623\\u062c\\u0647\\u0632 \\u0644\\u062d\\u0641\\u0644\\u0629 \\u0639\\u064a\\u062f \\u0645\\u064a\\u0644\\u0627\\u062f \\u0641\\u064a \\u0627\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز أجهز لحفلة عيد ميلاد في ا", "occasion": "gift", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "gift"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 0.0, "filter_recall": 0.0, "filter_f1": 0.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "birthday party", "categories": [{"category": "Party Supplies", "reason": "بلالين وزينة احتفالية لإضفاء جو البهجة والمرح في الحفلة."}, {"category": "Candles", "reason": "شموع عيد الميلاد المبهجة لتزيين تورتة الاحتفال."}, {"category": "Speakers", "reason": "سماعات بلوتوث لتشغيل الموسيقى وأغاني الاحتفال طوال السهرة."}, {"category": "Lighting & Fairy Lights", "reason": "فروع إضاءة ليد ديكورية لتحويل غرفة المعيشة إلى قاعة احتفال دافئة."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "birthday"}, "budget": {"min": null, "max": 2000, "currency": "EGP"}, "language": "ar"}}, {"test_id": 9, "message": "عايز اجهز للـ gym والتمرين، ميزانيتي 2500 EGP", "language": "mixed", "is_vague": true, "latency": 8.599832653999329e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0627\\u062c\\u0647\\u0632 \\u0644\\u0644\\u0640 gym \\u0648\\u0627\\u0644\\u062a\\u0645\\u0631\\u064a\\u0646\\u060c \\u0645\\u064a\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز اجهز للـ gym والتمرين، مي", "occasion": "sports / training", "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "sports / training"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": false, "expected": {"category": null, "request_type": "occasion_based", "occasion": "sports / training", "categories": [{"category": "Sports Shoes", "reason": "كوتشي رياضي مريح يوفر دعم وامتصاص للصدمات أثناء الجري والتمارين."}, {"category": "Track Pants", "reason": "بناطيل رياضية مرنة تسهل الحركة الحرة أثناء التمرين."}, {"category": "Tshirts", "reason": "تيشيرتات قطنية خفيفة تمتص العرق أثناء التدريب الرياضي."}, {"category": "Duffel Bag", "reason": "شنطة جيم مناسبة لحمل ملابس التمرين وزجاجة المياه والفوطة."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "sports / training"}, "budget": {"min": null, "max": 2500, "currency": "EGP"}, "language": "mixed"}}, {"test_id": 10, "message": "I want to cook Pasta Bolognese for dinner tonight, budget 450 EGP", "language": "en", "is_vague": true, "latency": 1.2599863111972809e-05, "raw_output": "{\"category\": null, \"search_query\": \"I want to cook Pasta Bolognese\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "I want to cook Pasta Bolognese", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "pasta bolognese dinner", "categories": [{"category": "Pasta & Noodles", "reason": "Penne or spaghetti forms the essential carb foundation of the Bolognese dish."}, {"category": "Meat & Poultry", "reason": "Fresh minced beef is the core protein ingredient for the rich meat sauce."}, {"category": "Sauces & Condiments", "reason": "Concentrated tomato sauce creates the savory base flavor of the sauce."}, {"category": "Vegetables", "reason": "Fresh onions and garlic build the aromatic flavor profile when sautéing."}, {"category": "Dairy & Eggs", "reason": "Parmesan or mozzarella cheese adds rich melted finishing to the hot pasta."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 450, "currency": "EGP"}, "language": "en"}}, {"test_id": 11, "message": "عايز أعمل كشري مصري في البيت وميزانيتي 250 جنيه", "language": "ar", "is_vague": true, "latency": 8.599832653999329e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0623\\u0639\\u0645\\u0644 \\u0643\\u0634\\u0631\\u064a \\u0645\\u0635\\u0631\\u064a \\u0641\\u064a \\u0627\\u0644\\u0628\\u064a\\u062a \\u0648\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز أعمل كشري مصري في البيت و", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "كشري مصري", "categories": [{"category": "Rice & Grains", "reason": "الأرز الأبيض والعدس البني المكونان الأساسيان لقاعدة طبق الكشري المصري."}, {"category": "Pasta & Noodles", "reason": "المكرونة المتنوعة والشعرية لإكمال مزيج الكشري التقليدي."}, {"category": "Sauces & Condiments", "reason": "صلصة الطماطم المركزة والدقة لإعداد صلصة الكشري اللذيذة."}, {"category": "Vegetables", "reason": "البصل لتحمير بصل الورد المقرمش والتوم لدقة وخلطة الصلصة."}, {"category": "Spices & Seasonings", "reason": "الكمون والشطة والكزبرة لمنح طبق الكشري نكهته الشعبية الأصيلة."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 250, "currency": "EGP"}, "language": "ar"}}, {"test_id": 12, "message": "محتاج اشتري حاجات to make Chicken Shawarma at home under 350 EGP", "language": "mixed", "is_vague": true, "latency": 8.999370038509369e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0645\\u062d\\u062a\\u0627\\u062c \\u0627\\u0634\\u062a\\u0631\\u064a \\u062d\\u0627\\u062c\\u0627\\u062a to make Chic\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "محتاج اشتري حاجات to make Chic", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": false, "expected": {"category": null, "request_type": "occasion_based", "occasion": "chicken shawarma", "categories": [{"category": "Meat & Poultry", "reason": "صدور الفراخ الطازجة هي المكون الأساسي لشاورما الدجاج الشهية."}, {"category": "Bakery & Bread", "reason": "عيش صاج أو خبز بيتا للف سندوتشات الشاورما وتقديمها ساخنة."}, {"category": "Spices & Seasonings", "reason": "بهارات الشاورما المتكاملة لتتبيل قطع الدجاج بنكهة غنية."}, {"category": "Sauces & Condiments", "reason": "صوص التومية والطحينة لإضافة نكهة التغميس المثالية للسندوتش."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 350, "currency": "EGP"}, "language": "mixed"}}, {"test_id": 13, "message": "I'm preparing for a graduation dinner with a budget of 2000 EGP. I already have plates and shoes.", "language": "en", "is_vague": true, "latency": 1.529976725578308e-05, "raw_output": "{\"category\": null, \"search_query\": \"I'm preparing for a graduation\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "I'm preparing for a graduation", "occasion": "graduation party", "categories": [], "already_owned_items": ["plates"], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "graduation party"}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "graduation dinner", "already_owned_items": ["plates", "shoes"], "categories": [{"category": "Blazers", "reason": "Polished blazer provides immediate formal stature for the graduation celebration."}, {"category": "Shirts", "reason": "Clean formal shirt complements formal dining attire."}, {"category": "Candles", "reason": "Scented table candles create a warm celebratory centerpiece without needing plates."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": "graduation party"}, "budget": {"min": null, "max": 2000, "currency": "EGP"}, "language": "en"}}, {"test_id": 14, "message": "عايز اعمل بيتزا في البيت ومعايا 300 جنيه، بس عندي دقيق وجبنة موتزاريلا خلاص", "language": "ar", "is_vague": true, "latency": 8.299946784973145e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0627\\u0639\\u0645\\u0644 \\u0628\\u064a\\u062a\\u0632\\u0627 \\u0641\\u064a \\u0627\\u0644\\u0628\\u064a\\u062a \\u0648\\u0645\\u0639\\u0627\\u064a\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز اعمل بيتزا في البيت ومعاي", "occasion": null, "categories": [], "already_owned_items": ["دقيق وجبنة موتزاريلا خلاص"], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": false, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "occasion": "بيتزا", "already_owned_items": ["دقيق", "جبنة موتزاريلا"], "categories": [{"category": "Sauces & Condiments", "reason": "صلصة طماطم متبلة بالريحان لدهن قاعدة عجينة البيتزا."}, {"category": "Vegetables", "reason": "فلفل أخضر وزيتون وطماطم لتزيين وجه البيتزا."}, {"category": "Meat & Poultry", "reason": "سجق أو قطع لحوم مفضلة كحشوة غنية للبيتزا."}, {"category": "Oils & Ghee", "reason": "زيت زيتون لدهن العجينة وإعطائها قرمشة لذيذة."}], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": 300, "currency": "EGP"}, "language": "ar"}}, {"test_id": 15, "message": "Can you help me shop for something nice?", "language": "en", "is_vague": true, "latency": 1.0499730706214905e-05, "raw_output": "{\"category\": null, \"search_query\": \"Can you help me shop for somet\", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"en\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "Can you help me shop for somet", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": true, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "clarifying_question_needed": true, "categories": [], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "en"}}, {"test_id": 16, "message": "عايز اشتري حاجة حلوة ومش عارف ايه بالظبط", "language": "ar", "is_vague": true, "latency": 7.900409400463104e-06, "raw_output": "{\"category\": null, \"search_query\": \"\\u0639\\u0627\\u064a\\u0632 \\u0627\\u0634\\u062a\\u0631\\u064a \\u062d\\u0627\\u062c\\u0629 \\u062d\\u0644\\u0648\\u0629 \\u0648\\u0645\\u0634 \\u0639\\u0627\\u0631\\u0641 \", \"filters\": {\"color\": null, \"brand\": null, \"size\": null, \"gender\": null, \"occasion\": null}, \"budget\": {\"min\": null, \"max\": null, \"currency\": \"EGP\"}, \"language\": \"ar\"}", "parsed_output": {"request_type": "specific_product", "category": null, "search_query": "عايز اشتري حاجة حلوة ومش عارف ", "occasion": null, "categories": [], "already_owned_items": [], "clarifying_question": null, "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}, "schema_valid": true, "error": null, "category_match": true, "filter_precision": 1.0, "filter_recall": 1.0, "filter_f1": 1.0, "budget_match": true, "language_match": true, "expected": {"category": null, "request_type": "occasion_based", "clarifying_question_needed": true, "categories": [], "filters": {"color": null, "brand": null, "size": null, "gender": null, "occasion": null}, "budget": {"min": null, "max": null, "currency": "EGP"}, "language": "ar"}}]}];
+        let currentFilter = 'all';
+
+        function isRTL(text) {
+            return /[؀-ۿ]/.test(text);
+        }
+
+        function render() {
+            const container = document.getElementById('cards-container');
+            container.innerHTML = '';
+            const search = document.getElementById('search').value.toLowerCase();
+
+            // Render first model's results for now
+            const modelResults = reportData[0].results;
+
+            modelResults.forEach(item => {
+                const passes = item.category_match && item.budget_match && item.schema_valid;
+                const statusType = passes ? 'pass' : 'fail';
+                const isVague = item.is_vague;
+                const lang = item.language;
+
+                // Filtering
+                if (currentFilter === 'pass' && !passes) return;
+                if (currentFilter === 'fail' && passes) return;
+                if (currentFilter === 'ar' && lang !== 'ar') return;
+                if (currentFilter === 'mixed' && lang !== 'mixed') return;
+                if (currentFilter === 'vague' && !isVague) return;
+
+                if (search && !item.message.toLowerCase().includes(search)) return;
+
+                const card = document.createElement('div');
+                card.className = 'query-card';
+
+                const rtlClass = isRTL(item.message) ? 'rtl' : '';
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <strong>#${item.test_id}</strong>
+                            <span class="badge ${passes ? 'badge-pass' : 'badge-fail'}">${passes ? 'MATCH' : 'DIVERGED'}</span>
+                            <span class="badge badge-lang">${lang}</span>
+                            ${isVague ? '<span class="badge badge-vague">VAGUE</span>' : ''}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-muted);">${item.latency.toFixed(2)}s</div>
+                    </div>
+                    <div class="query-text ${rtlClass}">"${item.message}"</div>
+                    <div class="field-badges">
+                        <span class="badge ${item.category_match ? 'badge-pass' : 'badge-fail'}">Category: ${item.category_match ? 'OK' : 'MISMATCH'}</span>
+                        <span class="badge ${item.budget_match ? 'badge-pass' : 'badge-fail'}">Budget: ${item.budget_match ? 'OK' : 'MISMATCH'}</span>
+                        <span class="badge ${item.filter_f1 >= 0.8 ? 'badge-pass' : (item.filter_f1 > 0 ? 'badge-vague' : 'badge-fail')}">Filters F1: ${(item.filter_f1 * 100).toFixed(0)}%</span>
+                    </div>
+                    <div class="diff-grid">
+                        <div class="diff-col">
+                            <div class="diff-title">Expected</div>
+                            <pre>${JSON.stringify(item.expected, null, 2)}</pre>
+                        </div>
+                        <div class="diff-col">
+                            <div class="diff-title">Model Output (${reportData[0].model_name})</div>
+                            <pre>${item.parsed_output ? JSON.stringify(item.parsed_output, null, 2) : (item.error || 'Failed to parse JSON')}</pre>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function filterCards() {
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>

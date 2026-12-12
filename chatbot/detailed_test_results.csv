@@ -1,0 +1,81 @@
+﻿Model,Test ID,Message,Language,Type,Status,Category Match,Expected Category,Predicted Category,Filters F1 (%),Expected Color,Predicted Color,Expected Brand,Predicted Brand,Expected Size,Predicted Size,Expected Gender,Predicted Gender,Expected Occasion,Predicted Occasion,Budget Match,Expected Budget Max,Predicted Budget Max,Latency (s)
+groq/qwen/qwen3.8-27b,1,"looking for a navy blazer for a job interview, max 3k",en,Specific,PASS,True,Blazers,Blazers,100.0,Navy Blue,Navy Blue,,,,,,,job interview,job interview,True,3000,3000.0,1.09
+groq/qwen/qwen3.8-27b,2,Adidas running shoes size 42 please,en,Specific,DIVERGED,False,Sports Shoes,,0.0,,,Adidas,,42,,,,,,False,,,0.00
+groq/qwen/qwen3.8-27b,3,"need a green dress for my sisters engagement, around 2000 EGP max",en,Specific,PASS,True,Dresses,Dresses,80.0,Green,Green,,,,,,Women,engagement,engagement,True,2000,2000.0,1.03
+groq/qwen/qwen3.8-27b,4,"beige elegant jacket, size M",en,Specific,PASS,True,Jackets,Jackets,100.0,Beige,Beige,,,M,M,,,,,True,,,1.01
+groq/qwen/qwen3.8-27b,5,"cheap white t-shirt for the gym, under 300",en,Specific,PASS,True,Tshirts,Tshirts,50.0,White,White,,,,,,,gym,sports / training,True,300,300.0,1.04
+groq/qwen/qwen3.8-27b,6,"black heels for a graduation party, between 800 and 1500",en,Specific,DIVERGED,False,Heels,,0.0,Black,,,,,,,,graduation party,,False,1500,,0.00
+groq/qwen/qwen3.8-27b,7,"Levis jeans size 30, blue",en,Specific,PASS,True,Jeans,Jeans,100.0,Blue,Blue,Levis,Levis,30,30,,,,,True,,,0.99
+groq/qwen/qwen3.8-27b,8,"gift scarf for my mom, 400 to 700 EGP",en,Specific,PASS,True,Scarves,Scarves,100.0,,,,,,,Women,Women,gift,gift,True,700,700.0,61.13
+groq/qwen/qwen3.8-27b,9,"I want a leather jacket, brown, size L, not more than 5000",en,Specific,PASS,True,Jackets,Jackets,100.0,Brown,Brown,,,L,L,,,,,True,5000,5000.0,1.14
+groq/qwen/qwen3.8-27b,10,Puma sweatshirt grey,en,Specific,DIVERGED,False,Sweatshirts,,0.0,Grey,,Puma,,,,,,,,False,,,0.00
+groq/qwen/qwen3.8-27b,11,"sandals for the beach, any color, under 600",en,Specific,PASS,True,Sandals,Sandals,100.0,,,,,,,,,beach,beach,True,600,600.0,1.19
+groq/qwen/qwen3.8-27b,12,"pink flip flops for everyday use, 200-400 egp",en,Specific,PASS,True,Flip Flops,Flip Flops,50.0,Pink,Pink,,,,,,,everyday,everyday use,True,400,400.0,1.05
+groq/qwen/qwen3.8-27b,13,"black blazer for my brother's wedding, size 50, up to 8000",en,Specific,PASS,True,Blazers,Blazers,85.7,Black,Black,,,50,50,,Men,wedding,wedding,True,8000,8000.0,0.93
+groq/qwen/qwen3.8-27b,14,formal shoes brown size 44,en,Specific,PASS,True,Formal Shoes,Formal Shoes,100.0,Brown,Brown,,,44,44,,,,,True,,,1.23
+groq/qwen/qwen3.8-27b,15,"need a backpack for school, under 900",en,Specific,PASS,True,Backpacks,Backpacks,100.0,,,,,,,,,school,school,True,900,900.0,66.59
+groq/qwen/qwen3.8-27b,16,"Titan watch for men, between 2000 and 3500",en,Specific,PASS,True,Watches,Watches,100.0,,,Titan,Titan,,,Men,Men,,,True,3500,3500.0,1.03
+groq/qwen/qwen3.8-27b,17,red sweater under 1200,en,Specific,DIVERGED,False,Sweaters,,0.0,Red,,,,,,,,,,False,1200,,0.00
+groq/qwen/qwen3.8-27b,18,white kurta for Eid,en,Specific,PASS,True,Kurtas,Kurtas,100.0,White,White,,,,,,,eid,eid,True,,,1.03
+groq/qwen/qwen3.8-27b,19,black skirt size XS under 500,en,Specific,PASS,True,Skirts,Skirts,100.0,Black,Black,,,XS,XS,,,,,True,500,500.0,1.02
+groq/qwen/qwen3.8-27b,20,"sports bra size M black, under 600",en,Specific,PASS,True,Bra,Bra,80.0,Black,Black,,,M,M,,,,sports / training,True,600,600.0,0.91
+groq/qwen/qwen3.8-27b,21,"men's watch silver for the office, between 1500 and 4000",en,Specific,PASS,True,Watches,Watches,66.7,Silver,Silver,,,,,Men,Men,office,work,True,4000,4000.0,1.02
+groq/qwen/qwen3.8-27b,22,Skechers casual shoes 40 white under 2500,en,Specific,PASS,True,Casual Shoes,Casual Shoes,100.0,White,White,Skechers,Skechers,40,40,,,,,True,2500,2500.0,6.56
+groq/qwen/qwen3.8-27b,23,"I'm looking for a clutch for a party, gold color",en,Specific,PASS,True,Clutches,Clutches,100.0,Gold,Gold,,,,,,,party,party,True,,,12.68
+groq/qwen/qwen3.8-27b,24,"night suit size L, up to 800",en,Specific,PASS,True,Night suits,Night suits,100.0,,,,,L,L,,,,,True,800,800.0,12.49
+groq/qwen/qwen3.8-27b,25,sunglasses black Ray-Ban under 3000,en,Specific,PASS,True,Sunglasses,Sunglasses,100.0,Black,Black,Ray-Ban,Ray-Ban,,,,,,,True,3000,3000.0,11.47
+groq/qwen/qwen3.8-27b,26,navy tie for a business conference,en,Specific,PASS,True,Ties,Ties,50.0,Navy Blue,Navy Blue,,,,,,,business conference,work,True,,,12.59
+groq/qwen/qwen3.8-27b,27,"sports shoes for hiking size 43, max 3500",en,Specific,PASS,True,Sports Shoes,Sports Shoes,50.0,,,,,43,43,,,hiking,sports / training,True,3500,3500.0,11.76
+groq/qwen/qwen3.8-27b,28,"white shirt for school, my son is 12 years old",en,Specific,PASS,True,Shirts,Shirts,85.7,White,White,,,12 years,,Boys,Boys,school,school,True,,,13.74
+groq/qwen/qwen3.8-27b,29,"Find me a warm puffer jacket in olive green, size M, up to 4000 EGP",en,Specific,PASS,True,Jackets,Jackets,100.0,Olive,Olive,,,M,M,,,,,True,4000,4000.0,10.85
+groq/qwen/qwen3.8-27b,30,"Can you find a brown leather belt for everyday wear, preferably under 500 EGP?",en,Specific,PASS,True,Belts,Belts,50.0,Brown,Brown,,,,,,,everyday,everyday use,True,500,500.0,13.88
+groq/qwen/qwen3.8-27b,31,"I need a navy jacket with size M preferably under 2,500 EGP",en,Specific,PASS,True,Jackets,Jackets,100.0,Navy Blue,Navy Blue,,,M,M,,,,,True,2500,2500.0,11.23
+groq/qwen/qwen3.8-27b,32,Nike men's black track pants size L,en,Specific,PASS,True,Track Pants,Track Pants,88.9,Black,Black,Nike,Nike,L,L,Men,Men,sports / training,,True,,,12.50
+groq/qwen/qwen3.8-27b,33,women's red handbag under 1500,en,Specific,PASS,True,Handbags,Handbags,100.0,Red,Red,,,,,Women,Women,,,True,1500,1500.0,11.55
+groq/qwen/qwen3.8-27b,34,"brown wallet for my dad, 300 to 600",en,Specific,PASS,True,Wallets,Wallets,80.0,Brown,Brown,,,,,Men,Men,gift,,True,600,600.0,11.58
+groq/qwen/qwen3.8-27b,35,"pink dress for my daughter, she is 8 years old",en,Specific,PASS,True,Dresses,Dresses,80.0,Pink,Pink,,,8 years,,Girls,Girls,,,True,,,13.00
+groq/qwen/qwen3.8-27b,36,black Nike cap,en,Specific,PASS,True,Caps,Caps,100.0,Black,Black,Nike,Nike,,,,,,,True,,,12.19
+groq/qwen/qwen3.8-27b,37,white casual sneakers for women size 38,en,Specific,DIVERGED,False,Casual Shoes,Sports Shoes,100.0,White,White,,,38,38,Women,Women,,,True,,,12.29
+groq/qwen/qwen3.8-27b,38,Fabindia blue kurta for women size M under 1500,en,Specific,DIVERGED,False,Kurtas,Kurtis,100.0,Blue,Blue,Fabindia,Fabindia,M,M,Women,Women,,,True,1500,1500.0,11.59
+groq/qwen/qwen3.8-27b,39,"silver earrings for a party, under 400",en,Specific,DIVERGED,False,Earrings,,0.0,Silver,,,,,,,,party,,False,400,,0.00
+groq/qwen/qwen3.8-27b,40,"grey shorts for running, size M, under 500",en,Specific,DIVERGED,False,Shorts,,0.0,Grey,,,,M,,,,running,,False,500,,0.00
+groq/qwen/qwen3.8-27b,41,"formal black trousers for men size 34, between 600 and 1200",en,Specific,PASS,True,Trousers,Trousers,100.0,Black,Black,,,34,34,Men,Men,,,True,1200,1200.0,1.40
+groq/qwen/qwen3.8-27b,42,"I want a watch, at least 1000 EGP",en,Specific,PASS,True,Watches,Watches,100.0,,,,,,,,,,,True,,,1.74
+groq/qwen/qwen3.8-27b,43,blak leather bellt under 400,en,Specific,PASS,True,Belts,Belts,100.0,Black,Black,,,,,,,,,True,400,400.0,1.35
+groq/qwen/qwen3.8-27b,44,sunglasses under 3k,en,Specific,PASS,True,Sunglasses,Sunglasses,100.0,,,,,,,,,,,True,3000,3000.0,1.21
+groq/qwen/qwen3.8-27b,45,"women's gold sandals size 39, max 900",en,Specific,PASS,True,Sandals,Sandals,100.0,Gold,Gold,,,39,39,Women,Women,,,True,900,900.0,11.98
+groq/qwen/qwen3.8-27b,46,brown flip flops for men size 43,en,Specific,PASS,True,Flip Flops,Flip Flops,100.0,Brown,Brown,,,43,43,Men,Men,,,True,,,13.25
+groq/qwen/qwen3.8-27b,47,"grey sweater for my nephew, he is 10, under 700",en,Specific,PASS,True,Sweaters,Sweaters,80.0,Grey,Grey,,,10 years,,Boys,Boys,,,True,700,700.0,11.85
+groq/qwen/qwen3.8-27b,48,"hi, can you help me shop?",en,Vague,PASS,True,,,100.0,,,,,,,,,,,True,,,12.00
+groq/qwen/qwen3.8-27b,49,something cool to wear this summer,en,Vague,PASS,True,,,0.0,,,,,,,,,,summer,True,,,12.36
+groq/qwen/qwen3.8-27b,50,"I need an outfit for my college graduation, budget 5000 EGP",en,Vague,DIVERGED,False,,,0.0,,,,,,,,,graduation party,,False,5000,,0.00
+groq/qwen/qwen3.8-27b,51,looking for birthday gift ideas for my husband around 1500,en,Vague,PASS,True,,,100.0,,,,,,,Men,Men,gift,gift,True,1500,1500.0,1.25
+groq/qwen/qwen3.8-27b,52,"something comfortable to wear for a long flight, size L, under 2000",en,Vague,PASS,True,,,100.0,,,,,L,L,,,travel,travel,True,2000,2000.0,7.15
+groq/qwen/qwen3.8-27b,53,need winter clothes to keep me warm under 3500,en,Vague,PASS,True,,,100.0,,,,,,,,,,,True,3500,3500.0,12.29
+groq/qwen/qwen3.8-27b,54,can you recommend something stylish for a beach vacation?,en,Vague,PASS,True,,,100.0,,,,,,,,,beach,beach,True,,,11.90
+groq/qwen/qwen3.8-27b,55,"I want to refresh my wardrobe for university, budget up to 6000 EGP",en,Vague,PASS,True,,,100.0,,,,,,,,,university,university,True,6000,6000.0,12.57
+groq/qwen/qwen3.8-27b,56,بدور على كوتشي نايكي رياضي مقاس 43 أبيض بحد أقصى 2500 جنيه,ar,Specific,PASS,True,Sports Shoes,Sports Shoes,85.7,White,White,Nike,Nike,43,43,,,sports / training,,True,2500,2500.0,12.08
+groq/qwen/qwen3.8-27b,57,محتاجة فستان سواريه كحلي طويل لحفلة خطوبة، ميزانيتي 3500 جنيه,ar,Specific,PASS,True,Dresses,Dresses,100.0,Navy Blue,Navy Blue,,,,,Women,Women,engagement,engagement,True,3500,3500.0,12.29
+groq/qwen/qwen3.8-27b,58,عايز قميص كاجوال بيج رجالي مقاس L للشغل بأقل من 800,ar,Specific,PASS,True,Shirts,Shirts,100.0,Beige,Beige,,,L,L,Men,Men,work,work,True,800,800.0,12.22
+groq/qwen/qwen3.8-27b,59,ساعة فضي رجالي شيك، سعرها بين 1500 و 3000 جنيه,ar,Specific,PASS,True,Watches,Watches,100.0,Silver,Silver,,,,,Men,Men,,,True,3000,3000.0,12.05
+groq/qwen/qwen3.8-27b,60,جاكيت جلد أسود حريمي مقاس M، ما يزيدش عن 2000 جنيه,ar,Specific,PASS,True,Jackets,Jackets,100.0,Black,Black,,,M,M,Women,Women,,,True,2000,2000.0,12.97
+groq/qwen/qwen3.8-27b,61,شنطة يد حريمي حمراء للجامعة تحت 1200,ar,Specific,PASS,True,Handbags,Handbags,100.0,Red,Red,,,,,Women,Women,university,university,True,1200,1200.0,12.11
+groq/qwen/qwen3.8-27b,62,بنطلون جينز أزرق مقاس 32 رجالي Levis,ar,Specific,PASS,True,Jeans,Jeans,100.0,Blue,Blue,Levis,Levis,32,32,Men,Men,,,True,,,11.99
+groq/qwen/qwen3.8-27b,63,نظارة شمس سوداء Ray-Ban بأقل من 3000 جنيه,ar,Specific,PASS,True,Sunglasses,Sunglasses,100.0,Black,Black,Ray-Ban,Ray-Ban,,,,,,,True,3000,3000.0,12.03
+groq/qwen/qwen3.8-27b,64,صندل كعب عالي ذهبي للسهرة مقاس 38,ar,Specific,PASS,True,Heels,Heels,100.0,Gold,Gold,,,38,38,Women,Women,party,party,True,,,12.03
+groq/qwen/qwen3.8-27b,65,بليزر كحلي رجالي لمقابلة عمل مقاس 52 تحت 4000,ar,Specific,PASS,True,Blazers,Blazers,100.0,Navy Blue,Navy Blue,,,52,52,Men,Men,job interview,Job Interview,True,4000,4000.0,13.07
+groq/qwen/qwen3.8-27b,66,شورت رمادي رياضي للجيم مقاس XL أقل من 450,ar,Specific,PASS,True,Shorts,Shorts,100.0,Grey,Grey,,,XL,XL,,,sports / training,sports / training,True,450,450.0,11.81
+groq/qwen/qwen3.8-27b,67,حزام جلد بني رجالي كاجوال في حدود 300 جنيه,ar,Specific,PASS,True,Belts,Belts,80.0,Brown,Brown,,,,,Men,Men,everyday,,True,300,300.0,11.57
+groq/qwen/qwen3.8-27b,68,سويت شيرت هودي أوفر سايز أخضر مقاس L تحت 900,ar,Specific,PASS,True,Sweatshirts,Sweatshirts,100.0,Green,Green,,,L,L,,,,,True,900,900.0,12.59
+groq/qwen/qwen3.8-27b,69,عايزة طقم كامل ومناسب لفرح أختي في الصيف، الميزانية لحد 4000 جنيه,ar,Vague,PASS,True,,,100.0,,,,,,,Women,Women,wedding,wedding,True,4000,4000.0,12.60
+groq/qwen/qwen3.8-27b,70,عايز اقتراح هدية حلوة لعيد ميلاد مراتي في حدود 1500 جنيه,ar,Vague,PASS,True,,,50.0,,,,,,,Women,Women,gift,birthday,True,1500,1500.0,12.49
+groq/qwen/qwen3.8-27b,71,بدور على حاجة مريحة وشيك للخروج اليومي تحت 700 جنيه,ar,Vague,DIVERGED,False,,,0.0,,,,,,,,,everyday,,False,700,,0.00
+groq/qwen/qwen3.8-27b,72,لبس مناسب للإنترفيو مقاس XL ميزانيتي 3000,ar,Vague,DIVERGED,False,,,0.0,,,,,XL,,,,job interview,,False,3000,,0.00
+groq/qwen/qwen3.8-27b,73,اقتراحات لبس صيفي خفيف للبحر,ar,Vague,PASS,True,,,100.0,,,,,,,,,beach,beach,True,,,61.24
+groq/qwen/qwen3.8-27b,74,هدية شيك لوالدي تحت 1000 جنيه,ar,Vague,PASS,True,,,100.0,,,,,,,Men,Men,gift,gift,True,1000,1000.0,1.43
+groq/qwen/qwen3.8-27b,75,عايز أجدد لبسي للشغل بميزانية 5000 جنيه,ar,Vague,PASS,True,,,66.7,,,,,,,Men,,work,work,True,5000,5000.0,1.33
+groq/qwen/qwen3.8-27b,76,محتاجة black dress لحفلة تخرجي ميزانيتي 2000 EGP,mixed,Specific,PASS,True,Dresses,Dresses,100.0,Black,Black,,,,,Women,Women,graduation party,graduation party,True,2000,2000.0,1.23
+groq/qwen/qwen3.8-27b,77,عايز hoodie oversize أسود size L بأقل من 800,mixed,Specific,PASS,True,Sweatshirts,Sweatshirts,100.0,Black,Black,,,L,L,,,,,True,800,800.0,1.23
+groq/qwen/qwen3.8-27b,78,Adidas running shoes size 44 أبيض تحت 3000,mixed,Specific,PASS,True,Sports Shoes,Sports Shoes,85.7,White,White,Adidas,Adidas,44,44,,,sports / training,,True,3000,3000.0,10.04
+groq/qwen/qwen3.8-27b,79,need casual trousers للجامعة beige color max 900,mixed,Specific,PASS,True,Trousers,Trousers,100.0,Beige,Beige,,,,,,,university,university,True,900,900.0,12.08
+groq/qwen/qwen3.8-27b,80,3ayez blazer navy size 50 le job interview under 4k,mixed,Specific,PASS,True,Blazers,Blazers,100.0,Navy Blue,Navy Blue,,,50,50,,,job interview,job interview,True,4000,4000.0,13.11

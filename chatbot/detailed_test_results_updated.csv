@@ -1,0 +1,17 @@
+﻿Model,Test ID,Message,Language,Type,Status,Category Match,Expected Category,Predicted Category,Recommended Categories & Reasoning,Filters F1 (%),Expected Color,Predicted Color,Expected Brand,Predicted Brand,Expected Size,Predicted Size,Expected Gender,Predicted Gender,Expected Occasion,Predicted Occasion,Budget Match,Expected Budget Max,Predicted Budget Max,Latency (s)
+mock-baseline,1,"looking for a navy blazer for a job interview, max 3000 EGP",en,Specific,DIVERGED,False,Blazers,,,66.7,Navy Blue,,,,,,,,job interview,job interview,False,3000,,0.00
+mock-baseline,2,Anker wireless noise cancelling headphones under 2000,en,Specific,DIVERGED,False,Headphones,,,0.0,,,Anker,,,,,,,,False,2000,,0.00
+mock-baseline,3,عايز كيلو أرز مصري أبيض من الضحى أقل من 50 جنيه,ar,Specific,DIVERGED,False,Rice & Grains,,,0.0,White,,Al-Doha,,,,,,,,False,50,,0.00
+mock-baseline,4,عايز كوتشي أسود size 42 for everyday use under 1500 EGP,mixed,Specific,DIVERGED,False,Casual Shoes,,,50.0,Black,,,,42,,,,everyday,everyday,False,1500,,0.00
+mock-baseline,5,I'm preparing for a graduation dinner with a budget of 3000 EGP.,en,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,graduation party,graduation party,False,3000,,0.00
+mock-baseline,6,"Going on a beach vacation next week, budget is 2500 EGP.",en,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,beach,beach,False,2500,,0.00
+mock-baseline,7,عايزة أجهز لفرح صاحبتي وميزانيتي 4500 جنيه,ar,Occasion-Based,DIVERGED,True,,,,0.0,,,,,,,Women,,wedding,,False,4500,,0.00
+mock-baseline,8,عايز أجهز لحفلة عيد ميلاد في البيت وميزانيتي 2000 جنيه,ar,Occasion-Based,DIVERGED,True,,,,0.0,,,,,,,,,birthday,gift,False,2000,,0.00
+mock-baseline,9,عايز اجهز للـ gym والتمرين، ميزانيتي 2500 EGP,mixed,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,sports / training,sports / training,False,2500,,0.00
+mock-baseline,10,"I want to cook Pasta Bolognese for dinner tonight, budget 450 EGP",en,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,,,False,450,,0.00
+mock-baseline,11,عايز أعمل كشري مصري في البيت وميزانيتي 250 جنيه,ar,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,,,False,250,,0.00
+mock-baseline,12,محتاج اشتري حاجات to make Chicken Shawarma at home under 350 EGP,mixed,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,,,False,350,,0.00
+mock-baseline,13,I'm preparing for a graduation dinner with a budget of 2000 EGP. I already have plates and shoes.,en,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,graduation party,graduation party,False,2000,,0.00
+mock-baseline,14,عايز اعمل بيتزا في البيت ومعايا 300 جنيه، بس عندي دقيق وجبنة موتزاريلا خلاص,ar,Occasion-Based,DIVERGED,True,,,,100.0,,,,,,,,,,,False,300,,0.00
+mock-baseline,15,Can you help me shop for something nice?,en,Occasion-Based,PASS,True,,,,100.0,,,,,,,,,,,True,,,0.00
+mock-baseline,16,عايز اشتري حاجة حلوة ومش عارف ايه بالظبط,ar,Occasion-Based,PASS,True,,,,100.0,,,,,,,,,,,True,,,0.00
