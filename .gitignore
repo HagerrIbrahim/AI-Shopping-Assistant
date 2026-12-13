@@ -28,3 +28,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local vector database storage & embedding exports
+qdrant_data/
+services/retrieval-service/exports/
+*.npz
