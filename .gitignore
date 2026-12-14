@@ -11,7 +11,6 @@ __pycache__/
 
 # Environment variables
 .env
-.env.*
 
 # IDE and OS files
 .vscode/

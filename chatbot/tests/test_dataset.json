@@ -3,11 +3,13 @@
     "id": 1,
     "message": "looking for a navy blazer for a job interview, max 3k",
     "expected": {
+      "request_type": "specific_product",
       "category": "Blazers",
-      "search_query_keywords": [
-        "blazer",
-        "navy"
-      ],
+      "search_query": "navy blazer",
+      "occasion": "job interview",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Navy Blue",
         "brand": null,
@@ -17,7 +19,7 @@
       },
       "budget": {
         "min": null,
-        "max": 3000,
+        "max": 3000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -27,11 +29,13 @@
     "id": 2,
     "message": "Adidas running shoes size 42 please",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sports Shoes",
-      "search_query_keywords": [
-        "running shoes",
-        "adidas"
-      ],
+      "search_query": "adidas running shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": "Adidas",
@@ -51,11 +55,13 @@
     "id": 3,
     "message": "need a green dress for my sisters engagement, around 2000 EGP max",
     "expected": {
+      "request_type": "specific_product",
       "category": "Dresses",
-      "search_query_keywords": [
-        "dress",
-        "green"
-      ],
+      "search_query": "green dress",
+      "occasion": "engagement",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Green",
         "brand": null,
@@ -65,7 +71,7 @@
       },
       "budget": {
         "min": null,
-        "max": 2000,
+        "max": 2000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -75,11 +81,13 @@
     "id": 4,
     "message": "beige elegant jacket, size M",
     "expected": {
+      "request_type": "specific_product",
       "category": "Jackets",
-      "search_query_keywords": [
-        "jacket",
-        "beige"
-      ],
+      "search_query": "beige jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Beige",
         "brand": null,
@@ -99,11 +107,13 @@
     "id": 5,
     "message": "cheap white t-shirt for the gym, under 300",
     "expected": {
+      "request_type": "specific_product",
       "category": "Tshirts",
-      "search_query_keywords": [
-        "t-shirt",
-        "white"
-      ],
+      "search_query": "white t-shirt",
+      "occasion": "gym",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "White",
         "brand": null,
@@ -113,7 +123,7 @@
       },
       "budget": {
         "min": null,
-        "max": 300,
+        "max": 300.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -123,11 +133,13 @@
     "id": 6,
     "message": "black heels for a graduation party, between 800 and 1500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Heels",
-      "search_query_keywords": [
-        "heels",
-        "black"
-      ],
+      "search_query": "black heels",
+      "occasion": "graduation party",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -136,8 +148,8 @@
         "occasion": "graduation party"
       },
       "budget": {
-        "min": 800,
-        "max": 1500,
+        "min": 800.0,
+        "max": 1500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -147,12 +159,13 @@
     "id": 7,
     "message": "Levis jeans size 30, blue",
     "expected": {
+      "request_type": "specific_product",
       "category": "Jeans",
-      "search_query_keywords": [
-        "jeans",
-        "levis",
-        "blue"
-      ],
+      "search_query": "levis blue jeans",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Blue",
         "brand": "Levis",
@@ -172,10 +185,13 @@
     "id": 8,
     "message": "gift scarf for my mom, 400 to 700 EGP",
     "expected": {
+      "request_type": "specific_product",
       "category": "Scarves",
-      "search_query_keywords": [
-        "scarf"
-      ],
+      "search_query": "scarf",
+      "occasion": "gift",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -184,8 +200,8 @@
         "occasion": "gift"
       },
       "budget": {
-        "min": 400,
-        "max": 700,
+        "min": 400.0,
+        "max": 700.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -195,11 +211,13 @@
     "id": 9,
     "message": "I want a leather jacket, brown, size L, not more than 5000",
     "expected": {
+      "request_type": "specific_product",
       "category": "Jackets",
-      "search_query_keywords": [
-        "leather jacket",
-        "brown"
-      ],
+      "search_query": "brown leather jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Brown",
         "brand": null,
@@ -209,7 +227,7 @@
       },
       "budget": {
         "min": null,
-        "max": 5000,
+        "max": 5000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -219,12 +237,13 @@
     "id": 10,
     "message": "Puma sweatshirt grey",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sweatshirts",
-      "search_query_keywords": [
-        "sweatshirt",
-        "grey",
-        "puma"
-      ],
+      "search_query": "grey puma sweatshirt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Grey",
         "brand": "Puma",
@@ -244,10 +263,13 @@
     "id": 11,
     "message": "sandals for the beach, any color, under 600",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sandals",
-      "search_query_keywords": [
-        "sandals"
-      ],
+      "search_query": "sandals",
+      "occasion": "beach",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -257,7 +279,7 @@
       },
       "budget": {
         "min": null,
-        "max": 600,
+        "max": 600.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -267,11 +289,13 @@
     "id": 12,
     "message": "pink flip flops for everyday use, 200-400 egp",
     "expected": {
+      "request_type": "specific_product",
       "category": "Flip Flops",
-      "search_query_keywords": [
-        "flip flops",
-        "pink"
-      ],
+      "search_query": "pink flip flops",
+      "occasion": "everyday",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Pink",
         "brand": null,
@@ -280,8 +304,8 @@
         "occasion": "everyday"
       },
       "budget": {
-        "min": 200,
-        "max": 400,
+        "min": 200.0,
+        "max": 400.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -291,11 +315,13 @@
     "id": 13,
     "message": "black blazer for my brother's wedding, size 50, up to 8000",
     "expected": {
+      "request_type": "specific_product",
       "category": "Blazers",
-      "search_query_keywords": [
-        "blazer",
-        "black"
-      ],
+      "search_query": "black blazer",
+      "occasion": "wedding",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -305,7 +331,7 @@
       },
       "budget": {
         "min": null,
-        "max": 8000,
+        "max": 8000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -315,11 +341,13 @@
     "id": 14,
     "message": "formal shoes brown size 44",
     "expected": {
+      "request_type": "specific_product",
       "category": "Formal Shoes",
-      "search_query_keywords": [
-        "formal shoes",
-        "brown"
-      ],
+      "search_query": "brown formal shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Brown",
         "brand": null,
@@ -339,10 +367,13 @@
     "id": 15,
     "message": "need a backpack for school, under 900",
     "expected": {
+      "request_type": "specific_product",
       "category": "Backpacks",
-      "search_query_keywords": [
-        "backpack"
-      ],
+      "search_query": "backpack",
+      "occasion": "school",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -352,7 +383,7 @@
       },
       "budget": {
         "min": null,
-        "max": 900,
+        "max": 900.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -362,11 +393,13 @@
     "id": 16,
     "message": "Titan watch for men, between 2000 and 3500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Watches",
-      "search_query_keywords": [
-        "watch",
-        "titan"
-      ],
+      "search_query": "titan watch",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": "Titan",
@@ -375,8 +408,8 @@
         "occasion": null
       },
       "budget": {
-        "min": 2000,
-        "max": 3500,
+        "min": 2000.0,
+        "max": 3500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -386,11 +419,13 @@
     "id": 17,
     "message": "red sweater under 1200",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sweaters",
-      "search_query_keywords": [
-        "sweater",
-        "red"
-      ],
+      "search_query": "red sweater",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Red",
         "brand": null,
@@ -400,7 +435,7 @@
       },
       "budget": {
         "min": null,
-        "max": 1200,
+        "max": 1200.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -410,11 +445,13 @@
     "id": 18,
     "message": "white kurta for Eid",
     "expected": {
+      "request_type": "specific_product",
       "category": "Kurtas",
-      "search_query_keywords": [
-        "kurta",
-        "white"
-      ],
+      "search_query": "white kurta",
+      "occasion": "eid",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "White",
         "brand": null,
@@ -434,11 +471,13 @@
     "id": 19,
     "message": "black skirt size XS under 500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Skirts",
-      "search_query_keywords": [
-        "skirt",
-        "black"
-      ],
+      "search_query": "black skirt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -448,7 +487,7 @@
       },
       "budget": {
         "min": null,
-        "max": 500,
+        "max": 500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -458,11 +497,13 @@
     "id": 20,
     "message": "sports bra size M black, under 600",
     "expected": {
+      "request_type": "specific_product",
       "category": "Bra",
-      "search_query_keywords": [
-        "sports bra",
-        "black"
-      ],
+      "search_query": "black sports bra",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -472,7 +513,7 @@
       },
       "budget": {
         "min": null,
-        "max": 600,
+        "max": 600.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -482,11 +523,13 @@
     "id": 21,
     "message": "men's watch silver for the office, between 1500 and 4000",
     "expected": {
+      "request_type": "specific_product",
       "category": "Watches",
-      "search_query_keywords": [
-        "watch",
-        "silver"
-      ],
+      "search_query": "silver watch",
+      "occasion": "office",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Silver",
         "brand": null,
@@ -495,8 +538,8 @@
         "occasion": "office"
       },
       "budget": {
-        "min": 1500,
-        "max": 4000,
+        "min": 1500.0,
+        "max": 4000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -506,12 +549,13 @@
     "id": 22,
     "message": "Skechers casual shoes 40 white under 2500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Casual Shoes",
-      "search_query_keywords": [
-        "casual shoes",
-        "white",
-        "skechers"
-      ],
+      "search_query": "white skechers casual shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "White",
         "brand": "Skechers",
@@ -521,7 +565,7 @@
       },
       "budget": {
         "min": null,
-        "max": 2500,
+        "max": 2500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -531,11 +575,13 @@
     "id": 23,
     "message": "I'm looking for a clutch for a party, gold color",
     "expected": {
+      "request_type": "specific_product",
       "category": "Clutches",
-      "search_query_keywords": [
-        "clutch",
-        "gold"
-      ],
+      "search_query": "gold clutch",
+      "occasion": "party",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Gold",
         "brand": null,
@@ -555,10 +601,13 @@
     "id": 24,
     "message": "night suit size L, up to 800",
     "expected": {
+      "request_type": "specific_product",
       "category": "Night suits",
-      "search_query_keywords": [
-        "night suit"
-      ],
+      "search_query": "night suit",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -568,7 +617,7 @@
       },
       "budget": {
         "min": null,
-        "max": 800,
+        "max": 800.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -578,12 +627,13 @@
     "id": 25,
     "message": "sunglasses black Ray-Ban under 3000",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sunglasses",
-      "search_query_keywords": [
-        "sunglasses",
-        "black",
-        "ray-ban"
-      ],
+      "search_query": "black ray-ban sunglasses",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": "Ray-Ban",
@@ -593,7 +643,7 @@
       },
       "budget": {
         "min": null,
-        "max": 3000,
+        "max": 3000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -603,11 +653,13 @@
     "id": 26,
     "message": "navy tie for a business conference",
     "expected": {
+      "request_type": "specific_product",
       "category": "Ties",
-      "search_query_keywords": [
-        "tie",
-        "navy"
-      ],
+      "search_query": "navy tie",
+      "occasion": "business conference",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Navy Blue",
         "brand": null,
@@ -627,11 +679,13 @@
     "id": 27,
     "message": "sports shoes for hiking size 43, max 3500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sports Shoes",
-      "search_query_keywords": [
-        "sports shoes",
-        "hiking"
-      ],
+      "search_query": "hiking sports shoes",
+      "occasion": "hiking",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -641,7 +695,7 @@
       },
       "budget": {
         "min": null,
-        "max": 3500,
+        "max": 3500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -651,11 +705,13 @@
     "id": 28,
     "message": "white shirt for school, my son is 12 years old",
     "expected": {
+      "request_type": "specific_product",
       "category": "Shirts",
-      "search_query_keywords": [
-        "shirt",
-        "white"
-      ],
+      "search_query": "white shirt",
+      "occasion": "school",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "White",
         "brand": null,
@@ -675,11 +731,13 @@
     "id": 29,
     "message": "Find me a warm puffer jacket in olive green, size M, up to 4000 EGP",
     "expected": {
+      "request_type": "specific_product",
       "category": "Jackets",
-      "search_query_keywords": [
-        "puffer jacket",
-        "olive"
-      ],
+      "search_query": "olive puffer jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Olive",
         "brand": null,
@@ -689,7 +747,7 @@
       },
       "budget": {
         "min": null,
-        "max": 4000,
+        "max": 4000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -699,11 +757,13 @@
     "id": 30,
     "message": "Can you find a brown leather belt for everyday wear, preferably under 500 EGP?",
     "expected": {
+      "request_type": "specific_product",
       "category": "Belts",
-      "search_query_keywords": [
-        "leather belt",
-        "brown"
-      ],
+      "search_query": "brown leather belt",
+      "occasion": "everyday",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Brown",
         "brand": null,
@@ -713,7 +773,7 @@
       },
       "budget": {
         "min": null,
-        "max": 500,
+        "max": 500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -723,11 +783,13 @@
     "id": 31,
     "message": "I need a navy jacket with size M preferably under 2,500 EGP",
     "expected": {
+      "request_type": "specific_product",
       "category": "Jackets",
-      "search_query_keywords": [
-        "jacket",
-        "navy"
-      ],
+      "search_query": "navy jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Navy Blue",
         "brand": null,
@@ -737,7 +799,7 @@
       },
       "budget": {
         "min": null,
-        "max": 2500,
+        "max": 2500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -747,12 +809,13 @@
     "id": 32,
     "message": "Nike men's black track pants size L",
     "expected": {
+      "request_type": "specific_product",
       "category": "Track Pants",
-      "search_query_keywords": [
-        "track pants",
-        "black",
-        "nike"
-      ],
+      "search_query": "black nike track pants",
+      "occasion": "sports / training",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": "Nike",
@@ -772,11 +835,13 @@
     "id": 33,
     "message": "women's red handbag under 1500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Handbags",
-      "search_query_keywords": [
-        "handbag",
-        "red"
-      ],
+      "search_query": "red handbag",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Red",
         "brand": null,
@@ -786,7 +851,7 @@
       },
       "budget": {
         "min": null,
-        "max": 1500,
+        "max": 1500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -796,11 +861,13 @@
     "id": 34,
     "message": "brown wallet for my dad, 300 to 600",
     "expected": {
+      "request_type": "specific_product",
       "category": "Wallets",
-      "search_query_keywords": [
-        "wallet",
-        "brown"
-      ],
+      "search_query": "brown wallet",
+      "occasion": "gift",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Brown",
         "brand": null,
@@ -809,8 +876,8 @@
         "occasion": "gift"
       },
       "budget": {
-        "min": 300,
-        "max": 600,
+        "min": 300.0,
+        "max": 600.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -820,11 +887,13 @@
     "id": 35,
     "message": "pink dress for my daughter, she is 8 years old",
     "expected": {
+      "request_type": "specific_product",
       "category": "Dresses",
-      "search_query_keywords": [
-        "dress",
-        "pink"
-      ],
+      "search_query": "pink dress",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Pink",
         "brand": null,
@@ -844,12 +913,13 @@
     "id": 36,
     "message": "black Nike cap",
     "expected": {
+      "request_type": "specific_product",
       "category": "Caps",
-      "search_query_keywords": [
-        "cap",
-        "black",
-        "nike"
-      ],
+      "search_query": "black nike cap",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": "Nike",
@@ -869,12 +939,13 @@
     "id": 37,
     "message": "white casual sneakers for women size 38",
     "expected": {
+      "request_type": "specific_product",
       "category": "Casual Shoes",
-      "search_query_keywords": [
-        "casual shoes",
-        "sneakers",
-        "white"
-      ],
+      "search_query": "sneakers white casual shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "White",
         "brand": null,
@@ -894,12 +965,13 @@
     "id": 38,
     "message": "Fabindia blue kurta for women size M under 1500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Kurtas",
-      "search_query_keywords": [
-        "kurta",
-        "blue",
-        "fabindia"
-      ],
+      "search_query": "blue fabindia kurta",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Blue",
         "brand": "Fabindia",
@@ -909,7 +981,7 @@
       },
       "budget": {
         "min": null,
-        "max": 1500,
+        "max": 1500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -919,11 +991,13 @@
     "id": 39,
     "message": "silver earrings for a party, under 400",
     "expected": {
+      "request_type": "specific_product",
       "category": "Earrings",
-      "search_query_keywords": [
-        "earrings",
-        "silver"
-      ],
+      "search_query": "silver earrings",
+      "occasion": "party",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Silver",
         "brand": null,
@@ -933,7 +1007,7 @@
       },
       "budget": {
         "min": null,
-        "max": 400,
+        "max": 400.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -943,11 +1017,13 @@
     "id": 40,
     "message": "grey shorts for running, size M, under 500",
     "expected": {
+      "request_type": "specific_product",
       "category": "Shorts",
-      "search_query_keywords": [
-        "shorts",
-        "grey"
-      ],
+      "search_query": "grey shorts",
+      "occasion": "running",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Grey",
         "brand": null,
@@ -957,7 +1033,7 @@
       },
       "budget": {
         "min": null,
-        "max": 500,
+        "max": 500.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -967,11 +1043,13 @@
     "id": 41,
     "message": "formal black trousers for men size 34, between 600 and 1200",
     "expected": {
+      "request_type": "specific_product",
       "category": "Trousers",
-      "search_query_keywords": [
-        "trousers",
-        "black"
-      ],
+      "search_query": "black trousers",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -980,8 +1058,8 @@
         "occasion": null
       },
       "budget": {
-        "min": 600,
-        "max": 1200,
+        "min": 600.0,
+        "max": 1200.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -991,10 +1069,13 @@
     "id": 42,
     "message": "I want a watch, at least 1000 EGP",
     "expected": {
+      "request_type": "specific_product",
       "category": "Watches",
-      "search_query_keywords": [
-        "watch"
-      ],
+      "search_query": "watch",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -1003,7 +1084,7 @@
         "occasion": null
       },
       "budget": {
-        "min": 1000,
+        "min": 1000.0,
         "max": null,
         "currency": "EGP"
       },
@@ -1014,11 +1095,13 @@
     "id": 43,
     "message": "blak leather bellt under 400",
     "expected": {
+      "request_type": "specific_product",
       "category": "Belts",
-      "search_query_keywords": [
-        "leather belt",
-        "black"
-      ],
+      "search_query": "black leather belt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Black",
         "brand": null,
@@ -1028,7 +1111,7 @@
       },
       "budget": {
         "min": null,
-        "max": 400,
+        "max": 400.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -1038,10 +1121,13 @@
     "id": 44,
     "message": "sunglasses under 3k",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sunglasses",
-      "search_query_keywords": [
-        "sunglasses"
-      ],
+      "search_query": "sunglasses",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": null,
         "brand": null,
@@ -1051,7 +1137,7 @@
       },
       "budget": {
         "min": null,
-        "max": 3000,
+        "max": 3000.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -1061,11 +1147,13 @@
     "id": 45,
     "message": "women's gold sandals size 39, max 900",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sandals",
-      "search_query_keywords": [
-        "sandals",
-        "gold"
-      ],
+      "search_query": "gold sandals",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Gold",
         "brand": null,
@@ -1075,7 +1163,7 @@
       },
       "budget": {
         "min": null,
-        "max": 900,
+        "max": 900.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -1085,11 +1173,13 @@
     "id": 46,
     "message": "brown flip flops for men size 43",
     "expected": {
+      "request_type": "specific_product",
       "category": "Flip Flops",
-      "search_query_keywords": [
-        "flip flops",
-        "brown"
-      ],
+      "search_query": "brown flip flops",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Brown",
         "brand": null,
@@ -1109,11 +1199,13 @@
     "id": 47,
     "message": "grey sweater for my nephew, he is 10, under 700",
     "expected": {
+      "request_type": "specific_product",
       "category": "Sweaters",
-      "search_query_keywords": [
-        "sweater",
-        "grey"
-      ],
+      "search_query": "grey sweater",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
       "filters": {
         "color": "Grey",
         "brand": null,
@@ -1123,7 +1215,7 @@
       },
       "budget": {
         "min": null,
-        "max": 700,
+        "max": 700.0,
         "currency": "EGP"
       },
       "language": "en"
@@ -1133,8 +1225,13 @@
     "id": 48,
     "message": "hi, can you help me shop?",
     "expected": {
+      "request_type": "occasion_based",
       "category": null,
-      "search_query_keywords": [],
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "What are you shopping for?",
       "filters": {
         "color": null,
         "brand": null,
@@ -1154,8 +1251,3797 @@
     "id": 49,
     "message": "something cool to wear this summer",
     "expected": {
+      "request_type": "occasion_based",
       "category": null,
-      "search_query_keywords": [],
+      "search_query": null,
+      "occasion": "summer",
+      "categories": [
+        {
+          "category": "Tshirts",
+          "reason": "Lightweight t-shirts are comfortable and cool for summer weather.",
+          "keywords": [
+            "summer",
+            "t-shirt",
+            "cotton"
+          ]
+        },
+        {
+          "category": "Shorts",
+          "reason": "Shorts help keep you cool on hot summer days.",
+          "keywords": [
+            "summer",
+            "shorts"
+          ]
+        },
+        {
+          "category": "Sandals",
+          "reason": "Breathable sandals are ideal footwear for summer.",
+          "keywords": [
+            "summer",
+            "sandals"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "Sunglasses protect your eyes from the summer sun.",
+          "keywords": [
+            "sunglasses",
+            "summer"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "summer"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 50,
+    "message": "عايزة فستان أسود شيك للخطوبة، ميزيدش عن 2500 جنيه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Dresses",
+      "search_query": "black dress",
+      "occasion": "engagement",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "engagement"
+      },
+      "budget": {
+        "min": null,
+        "max": 2500.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 51,
+    "message": "محتاج كوتشي Nike أبيض مقاس ٤٢",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Casual Shoes",
+      "search_query": "white nike sneakers",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": "Nike",
+        "size": "42",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 52,
+    "message": "فيه شنطة كروس بني تكون عملية للشغل وفي رينج 1000 جنيه؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Handbags",
+      "search_query": "brown crossbody bag",
+      "occasion": "work",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Brown",
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": 1000.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 53,
+    "message": "عايز تيشيرتات قطن رجالي رمادي أو أسود، كل واحد تحت ٣٠٠",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Tshirts",
+      "search_query": "grey or black cotton t-shirt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 300.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 54,
+    "message": "ممكن ألاقي جاكيت جينز أزرق مقاس L بسعر من ١٢٠٠ لـ ١٨٠٠؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Jackets",
+      "search_query": "blue denim jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Blue",
+        "brand": null,
+        "size": "L",
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": 1200.0,
+        "max": 1800.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 55,
+    "message": "عاوزة صندل دهبي مقاس ٣٨ ينفع لفرح، في حدود ١٥٠٠",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sandals",
+      "search_query": "gold sandals",
+      "occasion": "wedding",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Gold",
+        "brand": null,
+        "size": "38",
+        "gender": "Women",
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": 1500.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 56,
+    "message": "بدور على ساعة Casio رجالي بس تكون فضي ومش غالية أوي",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Watches",
+      "search_query": "casio silver watch",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Silver",
+        "brand": "Casio",
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 57,
+    "message": "عايزة بلوزة بيضا فورمال للمكتب، مقاس M",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Tops",
+      "search_query": "white blouse",
+      "occasion": "office",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": null,
+        "size": "M",
+        "gender": "Women",
+        "occasion": "office"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 58,
+    "message": "هاتلي شنطة مدرسة لبنت عندها ١٠ سنين، ياريت تكون pink",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Backpacks",
+      "search_query": "pink backpack",
+      "occasion": "school",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Pink",
+        "brand": null,
+        "size": "10 years",
+        "gender": "Girls",
+        "occasion": "school"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 59,
+    "message": "محتاج بنطلون جينز Levi's مقاس ٣٢ ولونه أزرق غامق",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Jeans",
+      "search_query": "levis dark blue jeans",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Navy Blue",
+        "brand": "Levis",
+        "size": "32",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 60,
+    "message": "عاوز هودي oversize أسود، مقاس XL وتحت ١٢٠٠ جنيه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sweatshirts",
+      "search_query": "oversized black hoodie",
+      "occasion": "casual",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": null,
+        "size": "XL",
+        "gender": "Men",
+        "occasion": "casual"
+      },
+      "budget": {
+        "min": null,
+        "max": 1200.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 61,
+    "message": "عايزة حلق فضة بسيط للخروجات، بحد أقصى ٥٠٠ جنيه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Earrings",
+      "search_query": "silver minimal earrings",
+      "occasion": "casual outings",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Silver",
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "casual outings"
+      },
+      "budget": {
+        "min": null,
+        "max": 500.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 62,
+    "message": "ممكن ترشحلي كاب أسود من Adidas؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Caps",
+      "search_query": "black adidas cap",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Adidas",
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 63,
+    "message": "عايز محفظة جلد هدية لبابا، بني ومن ٤٠٠ لحد ٧٠٠ جنيه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Wallets",
+      "search_query": "brown leather wallet",
+      "occasion": "gift",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Brown",
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": 400.0,
+        "max": 700.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 64,
+    "message": "عايزة مايوه حريمي لون موف للمصيف، مقاس كبير",
+    "expected": {
+      "request_type": "specific_product",
+      "category": null,
+      "search_query": "purple women's swimsuit",
+      "occasion": "beach",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Purple",
+        "brand": null,
+        "size": "Plus Size",
+        "gender": "Women",
+        "occasion": "beach"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 65,
+    "message": "فيه جزمة كلاسيك بني مقاس ٤٣ تنفع للشغل؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Formal Shoes",
+      "search_query": "brown formal shoes",
+      "occasion": "work",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Brown",
+        "brand": null,
+        "size": "43",
+        "gender": null,
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 66,
+    "message": "عايز تريننج Nike أسود للتمرين، مقاس L",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Track Pants",
+      "search_query": "black nike tracksuit",
+      "occasion": "sports / training",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Nike",
+        "size": "L",
+        "gender": "Men",
+        "occasion": "sports / training"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 67,
+    "message": "محتاجة كارديجان بيج للشتا، حاجة ناعمة ومش أكتر من ١٠٠٠",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sweaters",
+      "search_query": "beige winter cardigan",
+      "occasion": "winter",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Beige",
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "winter"
+      },
+      "budget": {
+        "min": null,
+        "max": 1000.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 68,
+    "message": "عايز نظارة شمس Ray-Ban، تكون عدستها سودا وفي حدود ٣٠٠٠",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sunglasses",
+      "search_query": "black ray-ban sunglasses",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Ray-Ban",
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 3000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 69,
+    "message": "عايزة حاجة شيك ألبسها في عيد ميلادي، بس مش عارفة أختار إيه",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "birthday",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان شيك هيكون اختيار مناسب جداً لحفلة عيد الميلاد.",
+          "keywords": [
+            "elegant",
+            "dress",
+            "party"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "كعب عالي هيكمل الإطلالة الشيك للمناسبة.",
+          "keywords": [
+            "heels",
+            "party"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة كلاتش صغيرة مناسبة للخروجات والحفلات.",
+          "keywords": [
+            "clutch",
+            "party"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "حلق بسيط أو شيك هيضيف لمسة حلوة للبس.",
+          "keywords": [
+            "earrings",
+            "elegant"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "birthday"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 70,
+    "message": "محتاج أجيب هدية لأخويا ومش محدد حاجة معينة، اقترح عليا",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "gift",
+      "categories": [
+        {
+          "category": "Watches",
+          "reason": "الساعة هدية عملية وشيك ومناسبة جداً للرجال.",
+          "keywords": [
+            "men",
+            "watch",
+            "gift"
+          ]
+        },
+        {
+          "category": "Perfumes & Fragrances",
+          "reason": "البرفان من أكتر الهدايا المميزة والمفضلة للرجال.",
+          "keywords": [
+            "men",
+            "perfume",
+            "gift"
+          ]
+        },
+        {
+          "category": "Wallets",
+          "reason": "محفظة جلد أنيقة هدية عملية للاستخدام اليومي.",
+          "keywords": [
+            "men",
+            "wallet",
+            "leather"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس هدية شيك ومفيدة في الخروجات.",
+          "keywords": [
+            "men",
+            "sunglasses"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 71,
+    "message": "عاوز بنطلون كارغو زيتوني مقاس ٣٤، ويكون مريح للخروج",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Trousers",
+      "search_query": "olive cargo pants",
+      "occasion": "casual outings",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Olive",
+        "brand": null,
+        "size": "34",
+        "gender": "Men",
+        "occasion": "casual outings"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 72,
+    "message": "لو سمحت عايزة سنيكرز بيضا للبنات مقاس ٣٧ وأقل من ٢٠٠٠",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Casual Shoes",
+      "search_query": "white sneakers",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": null,
+        "size": "37",
+        "gender": "Women",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 2000.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 73,
+    "message": "عايز قميص كتان أزرق فاتح للصيف، مقاس XL",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Shirts",
+      "search_query": "light blue summer linen shirt",
+      "occasion": "summer",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Blue",
+        "brand": null,
+        "size": "XL",
+        "gender": "Men",
+        "occasion": "summer"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 74,
+    "message": "عايزة بيجامة شتوي حريمي مقاس L، أي لون عادي",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Night suits",
+      "search_query": "winter pajamas",
+      "occasion": "sleepwear",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": "L",
+        "gender": "Women",
+        "occasion": "sleepwear"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 75,
+    "message": "عندكم شنط لابتوب تكون waterproof ومناسبة للجامعة؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Laptop Bag",
+      "search_query": "waterproof laptop bag",
+      "occasion": "university",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 76,
+    "message": "عايز شراب رياضي أبيض باكدج كذا زوج، في حدود ٢٠٠ جنيه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Socks",
+      "search_query": "white multipack sports socks",
+      "occasion": "sports",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "sports"
+      },
+      "budget": {
+        "min": null,
+        "max": 200.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 77,
+    "message": "عايزة فلات shoes لون nude تنفع للشغل ومقاس ٣٩",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Flats",
+      "search_query": "nude flat shoes",
+      "occasion": "work",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Nude",
+        "brand": null,
+        "size": "39",
+        "gender": "Women",
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 78,
+    "message": "عايز حاجة دافية للشتا بس تكون budget friendly",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "winter",
+      "categories": [
+        {
+          "category": "Sweaters",
+          "reason": "البلوفر بيدفي جداً في الشتا وأسعاره بتكون مناسبة.",
+          "keywords": [
+            "winter",
+            "sweater",
+            "warm"
+          ]
+        },
+        {
+          "category": "Sweatshirts",
+          "reason": "السويت شيرت عملي ودافي ومناسب للميزانية.",
+          "keywords": [
+            "sweatshirt",
+            "winter",
+            "warm"
+          ]
+        },
+        {
+          "category": "Jackets",
+          "reason": "الجاكيت أساسي للتدفئة في الجو البارد.",
+          "keywords": [
+            "winter",
+            "jacket"
+          ]
+        },
+        {
+          "category": "Scarves",
+          "reason": "الكوفية بتزود الدفا وسعرها اقتصادي.",
+          "keywords": [
+            "winter",
+            "scarf"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "winter"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 79,
+    "message": "ممكن تدورلي على سويت شيرت Puma كحلي مقاس M؟",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sweatshirts",
+      "search_query": "navy puma sweatshirt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Navy Blue",
+        "brand": "Puma",
+        "size": "M",
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 80,
+    "message": "اقترح عليا حاجات البسها في خطوبة اختي معايا بادجت 3000 جنيه",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "engagement",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "الفستان الشيك اختيار مناسب لحضور خطوبة أختها.",
+          "keywords": [
+            "engagement",
+            "elegant dress",
+            "party"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "الكعب العالي يكمل الإطلالة المناسبة للمناسبة.",
+          "keywords": [
+            "heels",
+            "engagement",
+            "party shoes"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة كلاتش صغيرة وأنيقة تكمل اللوك.",
+          "keywords": [
+            "clutch",
+            "evening bag",
+            "party"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "الحلق الأنيق يضيف لمسة مميزة للإطلالة.",
+          "keywords": [
+            "earrings",
+            "jewelry",
+            "elegant"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "engagement"
+      },
+      "budget": {
+        "min": null,
+        "max": 3000.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 81,
+    "message": "عايزة حاجات عشان مسافرة أعمل هايكنج",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "hiking",
+      "categories": [
+        {
+          "category": "Sports Shoes",
+          "reason": "حذاء رياضي مريح ومناسب للمشي على الطرق الوعرة.",
+          "keywords": [
+            "hiking shoes",
+            "trail shoes"
+          ]
+        },
+        {
+          "category": "Backpacks",
+          "reason": "شنطة ظهر عملية لحمل المياه والأغراض أثناء المشي.",
+          "keywords": [
+            "hiking backpack",
+            "daypack"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلون مريح يسمح بالحركة بسهولة في المسافات الطويلة.",
+          "keywords": [
+            "hiking pants",
+            "outdoor trousers"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرت خفيف ومريح للنشاط البدني.",
+          "keywords": [
+            "breathable tshirt",
+            "sports tshirt"
+          ]
+        },
+        {
+          "category": "Caps",
+          "reason": "كاب يحمي من الشمس أثناء المشي في النهار.",
+          "keywords": [
+            "sun cap",
+            "outdoor cap"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "hiking"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 82,
+    "message": "محتاج أجهز حاجات للجامعة قبل ما الدراسة تبدأ",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "university",
+      "categories": [
+        {
+          "category": "Backpacks",
+          "reason": "شنطة ظهر عملية لحمل الكتب واللابتوب يومياً.",
+          "keywords": [
+            "university backpack",
+            "school bag"
+          ]
+        },
+        {
+          "category": "Laptop Bag",
+          "reason": "شنطة مخصصة لحماية اللابتوب أثناء التنقل.",
+          "keywords": [
+            "laptop bag"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "حذاء مريح للمشي داخل الحرم الجامعي.",
+          "keywords": [
+            "casual shoes",
+            "sneakers"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قمصان عملية ومناسبة للإطلالات اليومية في الجامعة.",
+          "keywords": [
+            "casual shirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز متين ومناسب للخروجات اليومية.",
+          "keywords": [
+            "jeans"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 83,
+    "message": "عايزة أجهز لبس شيك لعزومة عشاء رسمية، ألبس إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "dinner party",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان أنيق مناسب لعزومة العشاء الرسمية.",
+          "keywords": [
+            "evening dress",
+            "dinner dress"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "حذاء بكعب يكمل الإطلالة الراقية.",
+          "keywords": [
+            "heels"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة كلاتش صغيرة مناسبة للسهرات.",
+          "keywords": [
+            "clutch"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "حلق بسيط يضيف لمسة أنيقة للبس.",
+          "keywords": [
+            "earrings"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "dinner party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 84,
+    "message": "عندي فرح صاحبي الأسبوع الجاي ومش عارف ألبس إيه",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "بليزر أو بدلة أنيقة تناسب أجواء الفرح.",
+          "keywords": [
+            "formal blazer",
+            "suit"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قميص فورمال يكمل الطقم.",
+          "keywords": [
+            "dress shirt",
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلون فورمال متناسق مع البليزر.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "جزمة كلاسيك شيك للمناسبات الرسمية.",
+          "keywords": [
+            "formal shoes",
+            "dress shoes"
+          ]
+        },
+        {
+          "category": "Ties",
+          "reason": "كرافتة تضيف لمسة أنيقة للإطلالة.",
+          "keywords": [
+            "necktie",
+            "tie"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 85,
+    "message": "بجهز شنطة السفر للمصيف، محتاجة ترشيحات",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "beach",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فساتين صيفية خفيفة ومناسبة لأجواء المصيف.",
+          "keywords": [
+            "summer dress",
+            "beach dress"
+          ]
+        },
+        {
+          "category": "Sandals",
+          "reason": "صندل مريح للمشي على البحر.",
+          "keywords": [
+            "beach sandals"
+          ]
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "شبشب عملي للبحر وحمام السباحة.",
+          "keywords": [
+            "flip flops"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس لحماية العين من أشعة الشمس.",
+          "keywords": [
+            "sunglasses"
+          ]
+        },
+        {
+          "category": "Caps",
+          "reason": "كاب أو قبعة للوقاية من الشمس.",
+          "keywords": [
+            "sun hat",
+            "cap"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "beach"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 86,
+    "message": "عندي انترفيو شغل مهم بكرة، محتاج ألبس حاجة فورمال",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "job interview",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "بليزر رسمي يعطي مظهر احترافي في المقابلة.",
+          "keywords": [
+            "formal blazer"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قميص فورمال أنيق ومناسب للعمل.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلون كلاسيك يكمل الإطلالة الرسمية.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "حذاء رسمي أنيق ومناسب للإنترفيو.",
+          "keywords": [
+            "formal shoes"
+          ]
+        },
+        {
+          "category": "Belts",
+          "reason": "حزام جلد متناسق مع الحذاء والبنطلون.",
+          "keywords": [
+            "leather belt"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "job interview"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 87,
+    "message": "بدأت أروح الجيم، إيه الحاجات اللي هحتاجها؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "sports / training",
+      "categories": [
+        {
+          "category": "Sports Shoes",
+          "reason": "حذاء رياضي مريح ومناسب للتمارين.",
+          "keywords": [
+            "training shoes",
+            "gym shoes"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرت رياضي خفيف ومريح أثناء التمرين.",
+          "keywords": [
+            "gym tshirt",
+            "sports tshirt"
+          ]
+        },
+        {
+          "category": "Track Pants",
+          "reason": "بنطلون رياضي مرن للتمارين.",
+          "keywords": [
+            "track pants",
+            "joggers"
+          ]
+        },
+        {
+          "category": "Socks",
+          "reason": "شرابات رياضية مريحة وتمتص العرق.",
+          "keywords": [
+            "sports socks"
+          ]
+        },
+        {
+          "category": "Duffel Bag",
+          "reason": "شنطة جيم عملية لحمل الملابس والأغراض.",
+          "keywords": [
+            "gym bag",
+            "duffel bag"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "sports / training"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 88,
+    "message": "عايزة أجهز لبس لحفلة عيد ميلاد في البيت، ألبس إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "birthday",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان كاجوال شيك مناسب لحفلة بيت.",
+          "keywords": [
+            "casual dress",
+            "party dress"
+          ]
+        },
+        {
+          "category": "Flats",
+          "reason": "حذاء فلات مريح وأنيق للحفلة.",
+          "keywords": [
+            "flats"
+          ]
+        },
+        {
+          "category": "Bracelet",
+          "reason": "أسورة رقيقة تكمل اللبس.",
+          "keywords": [
+            "bracelet"
+          ]
+        },
+        {
+          "category": "Handbags",
+          "reason": "شنطة صغيرة أنيقة تناسب الخروجة.",
+          "keywords": [
+            "handbag"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "birthday"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 89,
+    "message": "محتاجة حاجات شيك ألبسها في حفلة التخرج بتاعتي",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "graduation party",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان أنيق مناسب لحفلة التخرج.",
+          "keywords": [
+            "graduation dress",
+            "party dress"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "كعب عالي يكمل الإطلالة الشيك.",
+          "keywords": [
+            "heels"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة كلاتش صغيرة مناسبة للحفلات.",
+          "keywords": [
+            "clutch bag"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "حلق أنيق يبرز الإطلالة.",
+          "keywords": [
+            "earrings"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "graduation party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 90,
+    "message": "عايز أجدد دولابي بلبس كاجوال للصيف، تقترح إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "summer",
+      "categories": [
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرتات قطن خفيفة ومريحة لحر الصيف.",
+          "keywords": [
+            "cotton tshirt",
+            "summer tee"
+          ]
+        },
+        {
+          "category": "Shorts",
+          "reason": "شورتات كاجوال مريحة للخروجات الصباحية.",
+          "keywords": [
+            "casual shorts"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "سنيكرز خفيف يناسب اللبس الصيفي.",
+          "keywords": [
+            "sneakers"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس أساسية لحماية العين في الصيف.",
+          "keywords": [
+            "sunglasses"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "summer"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 91,
+    "message": "بجهز شوية حاجات لخطوبة أختي، تقترح إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "engagement",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان سواريه شيك مناسب للخطوبة.",
+          "keywords": [
+            "engagement dress",
+            "evening dress"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "حذاء بكعب أنيق للمناسبة.",
+          "keywords": [
+            "heels"
+          ]
+        },
+        {
+          "category": "Jewellery Set",
+          "reason": "طقم مجوهرات يكمل إطلالة السهرة.",
+          "keywords": [
+            "jewellery set"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة يد صغيرة أنيقة للسهرة.",
+          "keywords": [
+            "clutch"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "engagement"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 92,
+    "message": "محتاج حاجات للعيد الصغير، عايز طقم كامل شيك",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "eid",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قميص شيك وجديد لخروجات العيد.",
+          "keywords": [
+            "eid shirt",
+            "casual shirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز أنيق يتناسق مع الطقم.",
+          "keywords": [
+            "jeans"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "كوتشي أو حذاء كاجوال جديد للعيد.",
+          "keywords": [
+            "casual shoes",
+            "sneakers"
+          ]
+        },
+        {
+          "category": "Perfumes & Fragrances",
+          "reason": "برفان مميز يكمل أناقتك في العيد.",
+          "keywords": [
+            "perfume"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "eid"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 93,
+    "message": "عايزة أجيب هدية حلوة لماما بمناسبة عيد الأم في حدود 1500",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "gift",
+      "categories": [
+        {
+          "category": "Handbags",
+          "reason": "شنطة يد أنيقة وعملية هدية مناسبة للأمهات.",
+          "keywords": [
+            "women handbag",
+            "gift"
+          ]
+        },
+        {
+          "category": "Scarves",
+          "reason": "طرحة أو شال شيك بسعر مناسب.",
+          "keywords": [
+            "scarf",
+            "shawl"
+          ]
+        },
+        {
+          "category": "Perfumes & Fragrances",
+          "reason": "برفان راقي هدية مميزة جداً لماما.",
+          "keywords": [
+            "women perfume"
+          ]
+        },
+        {
+          "category": "Gift Sets",
+          "reason": "بوكس هدايا متكامل في حدود الميزانية.",
+          "keywords": [
+            "gift set"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": null,
+        "max": 1500.0,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 94,
+    "message": "مسافرين رحلة تخييم في الصحراء، ألبس إيه وآخد معايا إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "travel",
+      "categories": [
+        {
+          "category": "Backpacks",
+          "reason": "شنطة ظهر كبيرة لتخزين الملابس والأغراض.",
+          "keywords": [
+            "camping backpack"
+          ]
+        },
+        {
+          "category": "Jackets",
+          "reason": "جاكيت تقيل للجو البارد بالليل في الصحراء.",
+          "keywords": [
+            "warm jacket"
+          ]
+        },
+        {
+          "category": "Sports Shoes",
+          "reason": "حذاء قوي ومريح للمشي في الرمال والصخور.",
+          "keywords": [
+            "outdoor shoes"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلون متين ومريح للحركة.",
+          "keywords": [
+            "cargo trousers"
+          ]
+        },
+        {
+          "category": "Caps",
+          "reason": "كاب يحمي من الشمس بالنهار.",
+          "keywords": [
+            "cap"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "travel"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 95,
+    "message": "عندي فرح نهاري في حديقة ومحتاجة طقم مناسب للنهار",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "فستان بألوان فاتحة مناسب لأفراح النهار.",
+          "keywords": [
+            "daytime wedding dress"
+          ]
+        },
+        {
+          "category": "Sandals",
+          "reason": "صندل بكعب مريح للمشي على النجيلة.",
+          "keywords": [
+            "wedge sandals",
+            "dress sandals"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس شيك للفرح النهاري.",
+          "keywords": [
+            "sunglasses"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة يد صغيرة تكمل الإطلالة.",
+          "keywords": [
+            "clutch"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 96,
+    "message": "ابني داخل المدرسة الأسبوع الجاي ومحتاجين نجهزله حاجته",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "school",
+      "categories": [
+        {
+          "category": "Backpacks",
+          "reason": "شنطة مدرسة متينة لحمل الكتب.",
+          "keywords": [
+            "boys school backpack"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قمصان المدرسة اليومية.",
+          "keywords": [
+            "boys school shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلونات مريحة للزي المدرسي.",
+          "keywords": [
+            "boys school trousers"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "حذاء مريح للمدرسة والحركة.",
+          "keywords": [
+            "boys school shoes"
+          ]
+        },
+        {
+          "category": "Socks",
+          "reason": "شرابات قطن للاستخدام اليومي.",
+          "keywords": [
+            "boys socks"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Boys",
+        "occasion": "school"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 97,
+    "message": "عندي خروجة مع صحابي بالليل على النيل، ألبس إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "party",
+      "categories": [
+        {
+          "category": "Jackets",
+          "reason": "جاكيت خفيف أو كاجوال مناسب لجو بالليل.",
+          "keywords": [
+            "casual jacket"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرت كاجوال تحت الجاكيت.",
+          "keywords": [
+            "tshirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز مريح للخروجة.",
+          "keywords": [
+            "jeans"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "سنيكرز كاجوال مريح للمشي.",
+          "keywords": [
+            "sneakers"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 98,
+    "message": "محتاج أجهز لبس رسمي للشغل الجديد، أشتري إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "work",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "بليزر رسمي يعطي مظهر احترافي في العمل.",
+          "keywords": [
+            "office blazer"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قمصان فورمال متنوعة لأيام الأسبوع.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلونات قماش رسمية ومريحة.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "حذاء كلاسيك مريح لساعات العمل.",
+          "keywords": [
+            "formal shoes"
+          ]
+        },
+        {
+          "category": "Belts",
+          "reason": "حزام جلد أنيق يكمل الطقم الرسمي.",
+          "keywords": [
+            "leather belt"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 99,
+    "message": "رايح مصيف الساحل ومحتاج هدوم كاجوال للشاطئ والخروجات",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "beach",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قمصان كتان أو صيفي خفيفة لخروجات الساحل.",
+          "keywords": [
+            "linen shirt",
+            "summer shirt"
+          ]
+        },
+        {
+          "category": "Shorts",
+          "reason": "شورتات صيفية للبحر والنهار.",
+          "keywords": [
+            "beach shorts"
+          ]
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "شبشب مريح للشاطئ وحمام السباحة.",
+          "keywords": [
+            "flip flops"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس للبحر.",
+          "keywords": [
+            "sunglasses"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "beach"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 100,
+    "message": "رايحة سهرة عائلية ومحتاجة أكسسوارات تكمل اللبس",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "party",
+      "categories": [
+        {
+          "category": "Earrings",
+          "reason": "حلق أنيق يضيف بريق للإطلالة.",
+          "keywords": [
+            "earrings"
+          ]
+        },
+        {
+          "category": "Necklace and Chains",
+          "reason": "سلسلة أو عقد رقيق يكمل اللبس.",
+          "keywords": [
+            "necklace"
+          ]
+        },
+        {
+          "category": "Bracelet",
+          "reason": "أسورة شيك مناسبة للسهرات.",
+          "keywords": [
+            "bracelet"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة صغيرة أنيقة تناسب السهرة.",
+          "keywords": [
+            "clutch"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 101,
+    "message": "عايز أشتري هدية لصاحبي بمناسبة تخرجه",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "gift",
+      "categories": [
+        {
+          "category": "Watches",
+          "reason": "ساعة يد قيمة هدية مناسبة للتخرج.",
+          "keywords": [
+            "men watch",
+            "gift"
+          ]
+        },
+        {
+          "category": "Perfumes & Fragrances",
+          "reason": "برفان شيك هدية مميزة للخريجين.",
+          "keywords": [
+            "men perfume"
+          ]
+        },
+        {
+          "category": "Wallets",
+          "reason": "محفظة جلد أنيقة وعملية.",
+          "keywords": [
+            "leather wallet"
+          ]
+        },
+        {
+          "category": "Accessory Gift Set",
+          "reason": "طقم هدايا متكامل وأنيق.",
+          "keywords": [
+            "accessory gift set"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 102,
+    "message": "I have a beach vacation coming up, what should I pack?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "beach",
+      "categories": [
+        {
+          "category": "Tshirts",
+          "reason": "Light t-shirts keep you cool in warm beach weather.",
+          "keywords": [
+            "beach tshirt",
+            "cotton tee"
+          ]
+        },
+        {
+          "category": "Shorts",
+          "reason": "Shorts are essential for hot coastal days.",
+          "keywords": [
+            "beach shorts"
+          ]
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "Easy slip-on flip flops are great for the sand.",
+          "keywords": [
+            "flip flops"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "Sunglasses protect your eyes from bright sunlight.",
+          "keywords": [
+            "sunglasses"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "beach"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 103,
+    "message": "I'm going to a dinner party tonight, what should I wear?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "party",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "A chic dress fits an evening dinner party.",
+          "keywords": [
+            "dinner dress"
+          ]
+        },
+        {
+          "category": "Heels",
+          "reason": "Heels elevate your evening look.",
+          "keywords": [
+            "heels"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "A clutch holds your essentials neatly.",
+          "keywords": [
+            "clutch"
+          ]
+        },
+        {
+          "category": "Necklace and Chains",
+          "reason": "A delicate necklace adds subtle sparkle.",
+          "keywords": [
+            "necklace"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 104,
+    "message": "محتاج أجهز شنطة سفر لرحلة شغل 3 أيام",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "travel",
+      "categories": [
+        {
+          "category": "Duffel Bag",
+          "reason": "شنطة سفر صغيرة مناسبة لرحلة قصيرة.",
+          "keywords": [
+            "travel duffel bag"
+          ]
+        },
+        {
+          "category": "Blazers",
+          "reason": "بليزر أنيق لاجتماعات العمل.",
+          "keywords": [
+            "business blazer"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قمصان رسمية لاجتماعات الشغل.",
+          "keywords": [
+            "formal shirts"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "بنطلونات رسمية ومريحة للسفر والعمل.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "حذاء رسمي يكمل الإطلالة.",
+          "keywords": [
+            "formal shoes"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "travel"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 105,
+    "message": "عايزة حاجات مريحة للبيت والنوم في الصيف",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "sleepwear",
+      "categories": [
+        {
+          "category": "Night suits",
+          "reason": "بيجامات صيفي قطن مريحة للنوم.",
+          "keywords": [
+            "summer pajamas",
+            "night suit"
+          ]
+        },
+        {
+          "category": "Nightdress",
+          "reason": "لبس بيت خفيف ومناسب للحر.",
+          "keywords": [
+            "nightdress"
+          ]
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "شبشب بيت مريح للاستخدام اليومي.",
+          "keywords": [
+            "home slippers"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "sleepwear"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 106,
+    "message": "3ayz kotshy abyad ma2as 43 a2al men 2000",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sports Shoes",
+      "search_query": "white sports shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": null,
+        "size": "43",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 2000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 107,
+    "message": "3ayza fostan eswed lel farah, msh aktar men 3000",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Dresses",
+      "search_query": "black dress",
+      "occasion": "wedding",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": 3000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 108,
+    "message": "m7tag badla ko7ly lel interview ma2as 50",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Blazers",
+      "search_query": "navy blazer",
+      "occasion": "job interview",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Navy Blue",
+        "brand": null,
+        "size": "50",
+        "gender": "Men",
+        "occasion": "job interview"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 109,
+    "message": "3ayz sa3a Casio regaly ta7t 4000 egp",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Watches",
+      "search_query": "casio watch",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": "Casio",
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 4000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 110,
+    "message": "3ayza 7agat lel safar, a2al men 5k",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "travel",
+      "categories": [
+        {
+          "category": "Duffel Bag",
+          "reason": "شنطة سفر عملية لتنظيم الملابس.",
+          "keywords": [
+            "travel bag",
+            "duffel bag"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "حذاء مريح للمشي والتنقل في السفر.",
+          "keywords": [
+            "comfortable shoes"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرتات قطن مريحة للسفر.",
+          "keywords": [
+            "cotton tshirt"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس لحماية العين في السفر.",
+          "keywords": [
+            "sunglasses"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "travel"
+      },
+      "budget": {
+        "min": null,
+        "max": 5000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 111,
+    "message": "m7taga shanta yad eswed lel gam3a",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Handbags",
+      "search_query": "black handbag",
+      "occasion": "university",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 112,
+    "message": "3ayz jacket Zara eswed ben 1000 w 2500",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Jackets",
+      "search_query": "zara black jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Zara",
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": 1000.0,
+        "max": 2500.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 113,
+    "message": "3ayz bantalon jeans azra2 ma2as 32",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Jeans",
+      "search_query": "blue jeans",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Blue",
+        "brand": null,
+        "size": "32",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 114,
+    "message": "m7tag 2amis abyad lel shoghl ma2as L",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Shirts",
+      "search_query": "white shirt",
+      "occasion": "work",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "White",
+        "brand": null,
+        "size": "L",
+        "gender": "Men",
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 115,
+    "message": "3ayza gazma heels a7mar lel 5otoba ma2as 38",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Heels",
+      "search_query": "red heels",
+      "occasion": "engagement",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Red",
+        "brand": null,
+        "size": "38",
+        "gender": "Women",
+        "occasion": "engagement"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 116,
+    "message": "3ayz t-shirt Nike eswed lel tamrin, ta7t 900",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Tshirts",
+      "search_query": "nike black t-shirt",
+      "occasion": "sports / training",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Nike",
+        "size": null,
+        "gender": "Men",
+        "occasion": "sports / training"
+      },
+      "budget": {
+        "min": null,
+        "max": 900.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 117,
+    "message": "3ayza 7agat lel gam3a bas msh mo7adada mo3ayan",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "university",
+      "categories": [
+        {
+          "category": "Backpacks",
+          "reason": "شنطة ظهر عملية للكتب واللابتوب.",
+          "keywords": [
+            "backpack"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "حذاء مريح للمشي طوال اليوم.",
+          "keywords": [
+            "sneakers"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرتات كاجوال مريحة للاستخدام اليومي.",
+          "keywords": [
+            "tshirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز عملي للجامعة.",
+          "keywords": [
+            "jeans"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 118,
+    "message": "m7tag gazma formal bonny ma2as 44",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Formal Shoes",
+      "search_query": "brown formal shoes",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Brown",
+        "brand": null,
+        "size": "44",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 119,
+    "message": "3ayza 7agat lel masyaf w el ba7r",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "beach",
+      "categories": [
+        {
+          "category": "Sandals",
+          "reason": "صندل خفيف ومناسب للشاطئ.",
+          "keywords": [
+            "beach sandals"
+          ]
+        },
+        {
+          "category": "Flip Flops",
+          "reason": "شبشب عملي للبحر.",
+          "keywords": [
+            "flip flops"
+          ]
+        },
+        {
+          "category": "Sunglasses",
+          "reason": "نظارة شمس للوقاية من الشمس.",
+          "keywords": [
+            "sunglasses"
+          ]
+        },
+        {
+          "category": "Dresses",
+          "reason": "فساتين صيفية خفيفة للمصيف.",
+          "keywords": [
+            "summer dress"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "beach"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 120,
+    "message": "3ayz hedeya le a5oya, m7fazet geld aw sa3a a2al men 1500",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "gift",
+      "categories": [
+        {
+          "category": "Wallets",
+          "reason": "محفظة جلد أنيقة هدية عملية لأخوك.",
+          "keywords": [
+            "men leather wallet"
+          ]
+        },
+        {
+          "category": "Watches",
+          "reason": "ساعة يد شيك في حدود الميزانية.",
+          "keywords": [
+            "men watch"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": null,
+        "max": 1500.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 121,
+    "message": "m7tag jacket Nike eswed aktar men 1000 egp",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Jackets",
+      "search_query": "nike black jacket",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Black",
+        "brand": "Nike",
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": 1000.0,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 122,
+    "message": "3ayza fostan beij le farah o5ty ma2as M",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Dresses",
+      "search_query": "beige dress",
+      "occasion": "wedding",
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Beige",
+        "brand": null,
+        "size": "M",
+        "gender": "Women",
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 123,
+    "message": "3ayz sweatshirt Adidas ramady ma2as XL ta7t 2k",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Sweatshirts",
+      "search_query": "adidas grey sweatshirt",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Grey",
+        "brand": "Adidas",
+        "size": "XL",
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": 2000.0,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 124,
+    "message": "I have a wedding next week, what should I buy?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "A tailored blazer or suit fits formal wedding attire.",
+          "keywords": [
+            "wedding blazer",
+            "suit"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "A crisp dress shirt pairs well with formal wear.",
+          "keywords": [
+            "dress shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "Formal trousers complete the wedding outfit.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "Dress shoes give a polished finish for the event.",
+          "keywords": [
+            "formal shoes"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 125,
+    "message": "عندي فرح الأسبوع الجاي، أشتري إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "بليزر أو بدلة أنيقة مناسبة للفرح.",
+          "keywords": [
+            "blazer",
+            "suit"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "قميص فورمال يكمل الطقم.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "جزمة كلاسيك شيك للمناسبة.",
+          "keywords": [
+            "formal shoes"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 126,
+    "message": "I have a job interview tomorrow and need an outfit",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "job interview",
+      "categories": [
+        {
+          "category": "Blazers",
+          "reason": "A blazer gives a sharp professional impression.",
+          "keywords": [
+            "interview blazer"
+          ]
+        },
+        {
+          "category": "Shirts",
+          "reason": "A clean formal shirt looks professional.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Trousers",
+          "reason": "Tailored trousers complete a business outfit.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "Polished shoes are essential for an interview.",
+          "keywords": [
+            "formal shoes"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "job interview"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 127,
+    "message": "عندي سفر بكرة ومحتاج لبس وشنطة للرحلة",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "travel",
+      "categories": [
+        {
+          "category": "Duffel Bag",
+          "reason": "شنطة سفر عملية لتنظيم ملابسك.",
+          "keywords": [
+            "travel bag"
+          ]
+        },
+        {
+          "category": "Jackets",
+          "reason": "جاكيت خفيف ومريح أثناء السفر.",
+          "keywords": [
+            "travel jacket"
+          ]
+        },
+        {
+          "category": "Casual Shoes",
+          "reason": "حذاء مريح للمشي والتنقل.",
+          "keywords": [
+            "sneakers"
+          ]
+        }
+      ],
+      "already_owned_items": [],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "travel"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 128,
+    "message": "I already have a black blazer and white shirt, what else do I need for a wedding?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Trousers",
+          "reason": "Formal trousers will match your blazer and shirt.",
+          "keywords": [
+            "formal trousers"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "Dress shoes complete a formal wedding look.",
+          "keywords": [
+            "formal shoes"
+          ]
+        },
+        {
+          "category": "Ties",
+          "reason": "A tie adds a sharp finishing touch.",
+          "keywords": [
+            "tie"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "black blazer",
+        "white shirt"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 129,
+    "message": "suggest gifts for my brother , he already has a watch and sunglasses",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "gift",
+      "categories": [
+        {
+          "category": "Perfumes & Fragrances",
+          "reason": "A cologne makes a thoughtful personal gift.",
+          "keywords": [
+            "men perfume"
+          ]
+        },
+        {
+          "category": "Wallets",
+          "reason": "A leather wallet is practical for everyday use.",
+          "keywords": [
+            "men wallet"
+          ]
+        },
+        {
+          "category": "Backpacks",
+          "reason": "A stylish backpack is useful for work or travel.",
+          "keywords": [
+            "men backpack"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "watch",
+        "sunglasses"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "gift"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 130,
+    "message": "I already got sneakers and shorts for the gym, what else should I get?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "sports / training",
+      "categories": [
+        {
+          "category": "Tshirts",
+          "reason": "Breathable gym t-shirts keep you comfortable while working out.",
+          "keywords": [
+            "gym tshirt"
+          ]
+        },
+        {
+          "category": "Socks",
+          "reason": "Athletic socks provide extra support in training shoes.",
+          "keywords": [
+            "sports socks"
+          ]
+        },
+        {
+          "category": "Duffel Bag",
+          "reason": "A gym bag keeps your workout gear organized.",
+          "keywords": [
+            "gym duffel bag"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "sneakers",
+        "shorts"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "sports / training"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 131,
+    "message": "عندي فستان أسود، محتاجة حاجات تانية لفرح صاحبتي",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "wedding",
+      "categories": [
+        {
+          "category": "Heels",
+          "reason": "كعب عالي يليق مع الفستان الأسود.",
+          "keywords": [
+            "heels"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "شنطة كلاتش صغيرة مناسبة للسهرة.",
+          "keywords": [
+            "clutch"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "حلق أنيق يكمل إطلالة الفرح.",
+          "keywords": [
+            "earrings"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "فستان"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Women",
+        "occasion": "wedding"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 132,
+    "message": "معايا شنطة ظهر وكوتشي، عايز حاجات تانية للجامعة",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "university",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قمصان عملية ومريحة للدراسة.",
+          "keywords": [
+            "casual shirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز أساسي للاستخدام اليومي.",
+          "keywords": [
+            "jeans"
+          ]
+        },
+        {
+          "category": "Watches",
+          "reason": "ساعة عملية تكمل اللبس اليومي.",
+          "keywords": [
+            "watch"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "شنطة ظهر",
+        "كوتشي"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 133,
+    "message": "عندي بنطلون جينز وكوتشي، ناقصني إيه للعيد؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "eid",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قميص جديد وشيك يتلبس مع الجينز.",
+          "keywords": [
+            "casual shirt"
+          ]
+        },
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرت كاجوال للخروجات الصباحية.",
+          "keywords": [
+            "tshirt"
+          ]
+        },
+        {
+          "category": "Watches",
+          "reason": "ساعة أنيقة تكمل طقم العيد.",
+          "keywords": [
+            "watch"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "بنطلون جينز",
+        "كوتشي"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "eid"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 134,
+    "message": "عندي بنطلون أسود وجزمة فورمال، عايز طقم للشغل، أشتري إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "work",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قميص فورمال أبيض أو فاتح يليق مع البنطلون الأسود.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Blazers",
+          "reason": "بليزر أنيق يكمل الطقم الرسمي للشغل.",
+          "keywords": [
+            "blazer"
+          ]
+        },
+        {
+          "category": "Belts",
+          "reason": "حزام جلد أسود يتناسق مع الجزمة الفورمال.",
+          "keywords": [
+            "leather belt"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "بنطلون",
+        "جزمة فورمال"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "work"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 135,
+    "message": "3andi blazer eswed w bantalon, m7tag eh tany lel interview?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "job interview",
+      "categories": [
+        {
+          "category": "Shirts",
+          "reason": "قميص فورمال أنيق تحت البليزر.",
+          "keywords": [
+            "formal shirt"
+          ]
+        },
+        {
+          "category": "Formal Shoes",
+          "reason": "حذاء كلاسيك يكمل المظهر الرسمي.",
+          "keywords": [
+            "formal shoes"
+          ]
+        },
+        {
+          "category": "Ties",
+          "reason": "كرافتة مناسبة لمقابلة العمل.",
+          "keywords": [
+            "tie"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "blazer",
+        "bantalon"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "job interview"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 136,
+    "message": "ma3aya kotshy abyad, bas 3ayez t-shirt w jeans lel gam3a",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "university",
+      "categories": [
+        {
+          "category": "Tshirts",
+          "reason": "تيشيرتات كاجوال مريحة للجامعة.",
+          "keywords": [
+            "tshirt"
+          ]
+        },
+        {
+          "category": "Jeans",
+          "reason": "بنطلون جينز عملي ومريح.",
+          "keywords": [
+            "jeans"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "kotshy"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": "university"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 137,
+    "message": "I have a party tonight and I already have heels, what else should I wear?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": "party",
+      "categories": [
+        {
+          "category": "Dresses",
+          "reason": "A party dress pairs naturally with your heels.",
+          "keywords": [
+            "party dress"
+          ]
+        },
+        {
+          "category": "Clutches",
+          "reason": "A small clutch holds your essentials for the night.",
+          "keywords": [
+            "clutch"
+          ]
+        },
+        {
+          "category": "Earrings",
+          "reason": "Statement earrings elevate a party outfit.",
+          "keywords": [
+            "earrings"
+          ]
+        }
+      ],
+      "already_owned_items": [
+        "heels"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": "party"
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 138,
+    "message": "اشتريت قميص أبيض، عايز كرافتة كحلي تليق عليه",
+    "expected": {
+      "request_type": "specific_product",
+      "category": "Ties",
+      "search_query": "navy tie",
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [
+        "قميص"
+      ],
+      "clarifying_question": null,
+      "filters": {
+        "color": "Navy Blue",
+        "brand": null,
+        "size": null,
+        "gender": "Men",
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 139,
+    "message": "help me find something nice",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "What are you shopping for?",
       "filters": {
         "color": null,
         "brand": null,
@@ -1169,6 +5055,188 @@
         "currency": "EGP"
       },
       "language": "en"
+    }
+  },
+  {
+    "id": 140,
+    "message": "I want to buy something",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "What are you shopping for?",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 141,
+    "message": "looking for recommendations",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "What are you shopping for?",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "en"
+    }
+  },
+  {
+    "id": 142,
+    "message": "ممكن تساعدني أختار؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "بتدور على إيه أو بتجهز لإيه؟",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 143,
+    "message": "عايز أشتري حاجة بس مش عارف إيه",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "بتدور على إيه أو بتجهز لإيه؟",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 144,
+    "message": "مساء الخير، عندكم إيه؟",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "بتدور على إيه أو بتجهز لإيه؟",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "ar"
+    }
+  },
+  {
+    "id": 145,
+    "message": "3ayz 7aga 7elwa",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "بتدور على إيه أو بتجهز لإيه؟",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
+    }
+  },
+  {
+    "id": 146,
+    "message": "momken tsa3edny a5tar?",
+    "expected": {
+      "request_type": "occasion_based",
+      "category": null,
+      "search_query": null,
+      "occasion": null,
+      "categories": [],
+      "already_owned_items": [],
+      "clarifying_question": "بتدور على إيه أو بتجهز لإيه؟",
+      "filters": {
+        "color": null,
+        "brand": null,
+        "size": null,
+        "gender": null,
+        "occasion": null
+      },
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EGP"
+      },
+      "language": "mixed"
     }
   }
 ]
