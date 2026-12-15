@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+SERVICE_ROOT = Path(__file__).resolve().parents[1]
+if str(SERVICE_ROOT) not in sys.path:
+    sys.path.insert(0, str(SERVICE_ROOT))
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,6 +16,7 @@ from app.integrations.retrieval_client import (
     create_retrieval_client,
 )
 from app.routes.chat import router as chat_router
+from app.routes.ui import router as ui_router
 from app.schemas.shopping import HealthResponse
 from app.services.chatbot_service import ChatbotService
 
@@ -48,6 +56,7 @@ def create_app(
         retrieval_per_category_limit=cfg.retrieval_per_category_limit,
     )
 
+    application.include_router(ui_router)
     application.include_router(chat_router)
 
     @application.get("/health", response_model=HealthResponse, tags=["health"])
@@ -70,8 +79,7 @@ app = create_app()
 if __name__ == "__main__":
     current_settings = get_settings()
     uvicorn.run(
-        "app.main:app",
+        app,
         host=current_settings.host,
         port=current_settings.port,
-        reload=current_settings.debug,
     )

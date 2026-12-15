@@ -32,4 +32,5 @@ Thumbs.db
 # Local vector database storage & embedding exports
 qdrant_data/
 services/retrieval-service/exports/
+services/image-service/exports/
 *.npz

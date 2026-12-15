@@ -377,6 +377,12 @@ class MockAdapter(BaseModelAdapter):
         category = None
         if "blazer" in lower or "بليزر" in text:
             category = "Blazers"
+        elif "t-shirt" in lower or "tshirt" in lower or "تيشيرت" in text:
+            category = "Tshirts"
+        elif "shirt" in lower or "قميص" in text:
+            category = "Shirts"
+        elif "dress" in lower or "فستان" in text or "دريس" in text:
+            category = "Dresses"
         elif "headphone" in lower or "سماعة" in text:
             category = "Headphones"
         elif "shoe" in lower or "sneaker" in lower or "كوتشي" in text:

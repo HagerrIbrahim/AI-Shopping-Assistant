@@ -46,6 +46,12 @@ def parse_args() -> argparse.Namespace:
         help="Optional maximum number of products to export.",
     )
     parser.add_argument(
+        "--min-id",
+        type=int,
+        default=0,
+        help="Only export products with product_id greater than this value (for incremental indexing).",
+    )
+    parser.add_argument(
         "--batch-size",
         type=int,
         default=500,
@@ -54,7 +60,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def export_products(output_path: Path, limit: int | None = None, batch_size: int = 500) -> int:
+def export_products(
+    output_path: Path,
+    limit: int | None = None,
+    batch_size: int = 500,
+    min_product_id: int = 0,
+) -> int:
     settings = get_settings()
     repo = PostgresProductRepository(settings)
 
@@ -62,7 +73,11 @@ def export_products(output_path: Path, limit: int | None = None, batch_size: int
     exported = 0
 
     with output_path.open("w", encoding="utf-8") as fh:
-        for batch in repo.iter_product_batches(batch_size=batch_size, limit=limit):
+        for batch in repo.iter_product_batches(
+            batch_size=batch_size,
+            limit=limit,
+            min_product_id=min_product_id,
+        ):
             for product in batch:
                 record = {
                     "product_id": int(product["product_id"]),
@@ -81,6 +96,7 @@ def main() -> None:
         output_path=args.output,
         limit=args.limit,
         batch_size=args.batch_size,
+        min_product_id=args.min_id,
     )
     size_mb = args.output.stat().st_size / (1024 * 1024) if args.output.exists() else 0.0
     print(f"Exported {count:,} products to {args.output} ({size_mb:.2f} MB).")

@@ -69,6 +69,7 @@ class PostgresProductRepository:
         self,
         batch_size: int = 200,
         limit: int | None = None,
+        min_product_id: int = 0,
     ) -> Iterator[list[dict[str, Any]]]:
         """
         Yield enriched product dicts in keyset-paginated batches ordered by product_id.
@@ -134,7 +135,7 @@ class PostgresProductRepository:
             LIMIT %s;
         """
 
-        last_id = 0
+        last_id = min_product_id
         yielded = 0
 
         with self._connect() as conn, conn.cursor() as cur:
